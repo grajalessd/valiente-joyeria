@@ -100,6 +100,7 @@
     [85, 'cadena-corazon-dorado', 'Cadena Corazón dorado', 120000, 'cadenas', 'amor mama', 'Dije de corazón en oro laminado 18k, con cadena.'],
     [83, 'set-halo-dorado', 'Set Halo dorado', 220000, 'juegos', 'ti mama', 'Collar y aretes en oro laminado 18k con circones redondos y halo.'],
     [86, 'set-halo-baguette', 'Set Halo baguette', 210000, 'juegos', 'ti mama grado', 'Collar y aretes en plata 925 con circón baguette y halo de circones.'],
+    [87, 'set-trebol-negro', 'Set Trébol negro', 270000, 'juegos', 'ti mama grado', 'Collar y aretes de trébol negro con borde granulado, en oro laminado 18k.'],
     // RELOJES Casio (dic-2026). Para quién y garantía: lista RELOJES de abajo.
     [79, 'reloj-casio-cronografo-vino', 'Casio Cronógrafo vino', 250000, 'relojes', 'ti cumple', 'Esfera plateada con bisel y subesferas color vino, correa de cuero. Resistente al agua.'],
     [80, 'reloj-casio-clasico-negro', 'Casio Clásico negro y dorado', 200000, 'relojes', 'ti cumple', 'Esfera negra, caja dorada y correa de cuero negro. Resistente al agua.'],
@@ -115,12 +116,12 @@
   const ESMERALDAS = [26, 27, 28, 29, 30, 75, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59];
   // El estuche del inicio muestra seis (cabe justo en 3 columnas); el resto está en la vitrina y en la colección
   const ESTUCHE = [30, 29, 28, 48, 53, 58];
-  const ORO = [46, 74, 78, 83, 85];
+  const ORO = [46, 74, 78, 83, 85, 87];
   // Relojes: para quién (lo dice la clienta) y garantía
   const RELOJES = { 79: ['Hombre', '1 año en la maquinaria'], 80: ['Unisex', '1 año'], 81: ['Mujer', '1 año'], 82: ['Hombre', '1 año'] };
-  const NUEVAS = [46, 47, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 76, 77, 78, 83, 84, 85];
+  const NUEVAS = [46, 47, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 76, 77, 78, 83, 84, 85, 87];
   // Piezas sin piedra (solo metal): el rótulo no dice "circones"
-  const SIN_PIEDRA = [23, 32, 42, 74, 85];
+  const SIN_PIEDRA = [23, 32, 42, 74, 85, 87];
   // Foto "puesta" (en la mano) de algunas piezas: aparece al pasar el mouse y como 2.ª foto en la ficha
   const PUESTA = [35, 39, 45];
   // Versión de foto: al REEMPLAZAR la foto de una pieza, subir su número aquí (si no, el navegador muestra la vieja)
@@ -150,7 +151,7 @@
   });
 
   // Orden de la vitrina del inicio: lo recién llegado primero, luego una selección variada y el resto
-  const PRIMERO = [86, 78, 85, 84, 77, 83, 74, 75, 76, 48, 46, 60, 53, 47, 63, 58, 66, 73, 28, 14, 2, 30, 35, 4, 20, 36, 39, 12, 34, 29, 42, 45, 27, 44, 11, 41];
+  const PRIMERO = [87, 86, 78, 85, 84, 77, 83, 74, 75, 76, 48, 46, 60, 53, 47, 63, 58, 66, 73, 28, 14, 2, 30, 35, 4, 20, 36, 39, 12, 34, 29, 42, 45, 27, 44, 11, 41];
   const porN = (n) => CATALOGO.find((p) => p.n === n);
   // los relojes tienen su propia sección: no entran a la vitrina de joyas
   const ORDEN_INICIO = [...PRIMERO, ...CATALOGO.map((p) => p.n).filter((n) => !PRIMERO.includes(n))].filter((n) => porN(n) && !RELOJES[n]);
