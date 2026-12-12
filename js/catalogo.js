@@ -82,7 +82,7 @@
     [64, 'topos-ovalados-blancos', 'Topos Halo ovalado blanco', 100000, 'aretes', 'ti', 'Circón blanco ovalado con halo de circones.'],
     [65, 'topos-ovalados-pequenos', 'Topos Ovalados pequeños', 80000, 'aretes', 'ti', 'Circón ovalado con halo, en tamaño pequeño.'],
     [66, 'set-ovalo-de-plata', 'Set Óvalo', 150000, 'juegos', 'ti', 'Collar y aretes en plata 925 con circones ovalados y halo.'],
-    // Precio 0 = la página muestra "(precio pendiente)". Hoy no hay ninguna pendiente (23-nov-2026).
+    // Precio 0 = la página muestra "(precio pendiente)". Hoy no hay ninguna pendiente (12-dic-2026).
     [67, 'candongas-pave-finas', 'Candongas Pavé finas', 134000, 'aretes', 'ti', 'Candongas delgadas cubiertas de circones.'],
     [68, 'candongas-pave-redondas', 'Candongas Pavé redondas', 140000, 'aretes', 'ti', 'Candongas abombadas cubiertas de circones.'],
     [69, 'candongas-cruces', 'Candongas Cruces', 134000, 'aretes', 'ti', 'Candongas anchas de circones con cruces caladas por dentro.'],
@@ -92,13 +92,14 @@
     [73, 'set-ovalo-azul', 'Set Óvalo azul', 150000, 'juegos', 'ti', 'Collar y aretes en plata 925 con circones azules ovalados y halo.'],
     // Llegaron el 10/12-dic-2026 (fotos y precios de la clienta). Precio 0 = falta que ella lo confirme.
     [74, 'pulsera-eslabon-dorada', 'Pulsera Eslabón dorada', 245000, 'pulseras', 'ti cumple', 'Eslabones calados en oro laminado 18k.'],
-    [75, 'cadena-halo-de-esmeralda', 'Cadena Halo de esmeralda', 0, 'cadenas', 'mama amor', 'Esmeralda natural colombiana con halo de circones, en cadena de plata 925. Se entrega con garantía de por vida.'],
-    [76, 'pulsera-tenis-verde', 'Pulsera Tenis verde', 0, 'pulseras', 'ti amor', 'Una línea continua de circones verdes, en plata 925.'],
+    [75, 'cadena-halo-de-esmeralda', 'Cadena Halo de esmeralda', 300000, 'cadenas', 'mama amor', 'Esmeralda natural colombiana con halo de circones, en cadena de plata 925. Se entrega con garantía de por vida.'],
+    [76, 'pulsera-tenis-verde', 'Pulsera Tenis verde', 120000, 'pulseras', 'ti amor', 'Una línea continua de circones verdes, en plata 925.'],
     [77, 'pulsera-tenis-rosa', 'Pulsera Tenis rosa', 120000, 'pulseras', 'ti amor', 'Una línea continua de circones rosados, en plata 925.'],
     [78, 'pulsera-tenis-dorada', 'Pulsera Tenis dorada', 350000, 'pulseras', 'amor grado', 'Una línea continua de circones, en oro laminado 18k.'],
     [84, 'anillo-halo-ovalado', 'Anillo Halo ovalado', 150000, 'anillos', 'amor', 'Circón ovalado con halo, sobre un aro de circones.'],
     [85, 'cadena-corazon-dorado', 'Cadena Corazón dorado', 120000, 'cadenas', 'amor mama', 'Dije de corazón en oro laminado 18k, con cadena.'],
-    [83, 'set-halo-dorado', 'Set Halo dorado', 0, 'juegos', 'ti mama', 'Collar y aretes en oro laminado 18k con circones redondos y halo.'],
+    [83, 'set-halo-dorado', 'Set Halo dorado', 220000, 'juegos', 'ti mama', 'Collar y aretes en oro laminado 18k con circones redondos y halo.'],
+    [86, 'set-halo-baguette', 'Set Halo baguette', 210000, 'juegos', 'ti mama grado', 'Collar y aretes en plata 925 con circón baguette y halo de circones.'],
     // RELOJES Casio (dic-2026). Para quién y garantía: lista RELOJES de abajo.
     [79, 'reloj-casio-cronografo-vino', 'Casio Cronógrafo vino', 250000, 'relojes', 'ti cumple', 'Esfera plateada con bisel y subesferas color vino, correa de cuero. Resistente al agua.'],
     [80, 'reloj-casio-clasico-negro', 'Casio Clásico negro y dorado', 200000, 'relojes', 'ti cumple', 'Esfera negra, caja dorada y correa de cuero negro. Resistente al agua.'],
@@ -149,7 +150,7 @@
   });
 
   // Orden de la vitrina del inicio: lo recién llegado primero, luego una selección variada y el resto
-  const PRIMERO = [78, 85, 84, 77, 83, 74, 75, 76, 48, 46, 60, 53, 47, 63, 58, 66, 73, 28, 14, 2, 30, 35, 4, 20, 36, 39, 12, 34, 29, 42, 45, 27, 44, 11, 41];
+  const PRIMERO = [86, 78, 85, 84, 77, 83, 74, 75, 76, 48, 46, 60, 53, 47, 63, 58, 66, 73, 28, 14, 2, 30, 35, 4, 20, 36, 39, 12, 34, 29, 42, 45, 27, 44, 11, 41];
   const porN = (n) => CATALOGO.find((p) => p.n === n);
   // los relojes tienen su propia sección: no entran a la vitrina de joyas
   const ORDEN_INICIO = [...PRIMERO, ...CATALOGO.map((p) => p.n).filter((n) => !PRIMERO.includes(n))].filter((n) => porN(n) && !RELOJES[n]);
