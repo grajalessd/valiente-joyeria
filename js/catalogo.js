@@ -89,7 +89,21 @@
     [70, 'anillo-solitario-baguette', 'Anillo Solitario baguette', 75000, 'anillos', 'amor', 'Circón en talla baguette sobre un aro de circones.'],
     [71, 'topos-halo-redondos', 'Topos Halo redondo', 80000, 'aretes', 'ti', 'Circón redondo con halo de circones.'],
     [72, 'anillo-estrella-verde', 'Anillo Estrella verde', 150000, 'anillos', 'amor', 'Circón verde ovalado con halo de circones en talla baguette.'],
-    [73, 'set-ovalo-azul', 'Set Óvalo azul', 150000, 'juegos', 'ti', 'Collar y aretes en plata 925 con circones azules ovalados y halo.']
+    [73, 'set-ovalo-azul', 'Set Óvalo azul', 150000, 'juegos', 'ti', 'Collar y aretes en plata 925 con circones azules ovalados y halo.'],
+    // Llegaron el 10/12-dic-2026 (fotos y precios de la clienta). Precio 0 = falta que ella lo confirme.
+    [74, 'pulsera-eslabon-dorada', 'Pulsera Eslabón dorada', 245000, 'pulseras', 'ti cumple', 'Eslabones calados en oro laminado 18k.'],
+    [75, 'cadena-halo-de-esmeralda', 'Cadena Halo de esmeralda', 0, 'cadenas', 'mama amor', 'Esmeralda natural colombiana con halo de circones, en cadena de plata 925. Se entrega con garantía de por vida.'],
+    [76, 'pulsera-tenis-verde', 'Pulsera Tenis verde', 0, 'pulseras', 'ti amor', 'Una línea continua de circones verdes, en plata 925.'],
+    [77, 'pulsera-tenis-rosa', 'Pulsera Tenis rosa', 120000, 'pulseras', 'ti amor', 'Una línea continua de circones rosados, en plata 925.'],
+    [78, 'pulsera-tenis-dorada', 'Pulsera Tenis dorada', 350000, 'pulseras', 'amor grado', 'Una línea continua de circones, en oro laminado 18k.'],
+    [84, 'anillo-halo-ovalado', 'Anillo Halo ovalado', 150000, 'anillos', 'amor', 'Circón ovalado con halo, sobre un aro de circones.'],
+    [85, 'cadena-corazon-dorado', 'Cadena Corazón dorado', 120000, 'cadenas', 'amor mama', 'Dije de corazón en oro laminado 18k, con cadena.'],
+    [83, 'set-halo-dorado', 'Set Halo dorado', 0, 'juegos', 'ti mama', 'Collar y aretes en oro laminado 18k con circones redondos y halo.'],
+    // RELOJES Casio (dic-2026). Para quién y garantía: lista RELOJES de abajo.
+    [79, 'reloj-casio-cronografo-vino', 'Casio Cronógrafo vino', 250000, 'relojes', 'ti cumple', 'Esfera plateada con bisel y subesferas color vino, correa de cuero. Resistente al agua.'],
+    [80, 'reloj-casio-clasico-negro', 'Casio Clásico negro y dorado', 200000, 'relojes', 'ti cumple', 'Esfera negra, caja dorada y correa de cuero negro. Resistente al agua.'],
+    [81, 'reloj-casio-bicolor', 'Casio Bicolor', 200000, 'relojes', 'ti cumple', 'Caja y pulso en plateado y dorado, con esfera clara. Resistente al agua.'],
+    [82, 'reloj-casio-acero-noche', 'Casio Acero noche', 230000, 'relojes', 'ti cumple', 'Esfera oscura con día y fecha, pulso de acero. Resistente al agua.']
   ];
 
   // AGOTADAS (21-nov-2026, aviso de la clienta): no se muestran en ninguna parte de la página.
@@ -97,13 +111,15 @@
   // 7 Set Halo verde · 15 Set Corazones · 21 Candongas pavé · 22 Topos Flor con perla · 26 Dije de esmeralda con halo · 33 Topos Nudo
   const AGOTADAS = [7, 15, 21, 22, 26, 33];
 
-  const ESMERALDAS = [26, 27, 28, 29, 30, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59];
+  const ESMERALDAS = [26, 27, 28, 29, 30, 75, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59];
   // El estuche del inicio muestra seis (cabe justo en 3 columnas); el resto está en la vitrina y en la colección
   const ESTUCHE = [30, 29, 28, 48, 53, 58];
-  const ORO = [46];
-  const NUEVAS = [46, 47, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73];
+  const ORO = [46, 74, 78, 83, 85];
+  // Relojes: para quién (lo dice la clienta) y garantía
+  const RELOJES = { 79: ['Hombre', '1 año en la maquinaria'], 80: ['Unisex', '1 año'], 81: ['Mujer', '1 año'], 82: ['Hombre', '1 año'] };
+  const NUEVAS = [46, 47, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 76, 77, 78, 83, 84, 85];
   // Piezas sin piedra (solo metal): el rótulo no dice "circones"
-  const SIN_PIEDRA = [23, 32, 42];
+  const SIN_PIEDRA = [23, 32, 42, 74, 85];
   // Foto "puesta" (en la mano) de algunas piezas: aparece al pasar el mouse y como 2.ª foto en la ficha
   const PUESTA = [35, 39, 45];
   // Versión de foto: al REEMPLAZAR la foto de una pieza, subir su número aquí (si no, el navegador muestra la vieja)
@@ -114,14 +130,18 @@
     const nn = String(n).padStart(2, '0');
     // ?v=N obliga al navegador a bajar la foto nueva (las fotos se guardan 7 días en caché)
     const v = FOTO_V[n] ? `?v=${FOTO_V[n]}` : '';
+    const reloj = RELOJES[n];
+    const sinPiedra = SIN_PIEDRA.includes(n);
     return {
       n, id, nombre, precio, tipo,
-      material: esm ? 'esmeraldas' : oro ? 'oro' : 'plata',
-      rotulo: esm ? ESM : oro ? 'Oro laminado 18k · Circones' : SIN_PIEDRA.includes(n) ? 'Plata 925' : PLATA,
-      variante: esm ? 'Plata 925 · Esmeralda natural' : oro ? 'Oro laminado 18k' : 'Plata 925',
+      material: reloj ? 'reloj' : esm ? 'esmeraldas' : oro ? 'oro' : 'plata',
+      rotulo: reloj ? 'Casio · ' + reloj[0] : esm ? ESM : oro ? (sinPiedra ? 'Oro laminado 18k' : 'Oro laminado 18k · Circones') : sinPiedra ? 'Plata 925' : PLATA,
+      variante: reloj ? 'Reloj Casio · ' + reloj[0] : esm ? 'Plata 925 · Esmeralda natural' : oro ? 'Oro laminado 18k' : 'Plata 925',
+      para: reloj ? reloj[0] : '',
+      garantia: reloj ? reloj[1] : '',
       momentos: momentos.split(' '),
-      desc: desc || (SIN_PIEDRA.includes(n) ? 'Pieza en plata 925.' : 'Pieza en plata 925 con circones.'),
-      sello: esm ? 'Esmeralda natural' : NUEVAS.includes(n) ? 'Recién llegado' : '',
+      desc: desc || (sinPiedra ? 'Pieza en plata 925.' : 'Pieza en plata 925 con circones.'),
+      sello: reloj ? 'Nuevo' : esm ? 'Esmeralda natural' : NUEVAS.includes(n) ? 'Recién llegado' : '',
       foto: `img/productos/${nn}.jpg${v}`,
       foto2x: `img/productos/${nn}-2x.jpg${v}`,  // versión grande (limpiada con IA + original, ver CLAUDE.md)
       puesta: PUESTA.includes(n) ? `img/productos/${nn}-puesta.jpg${v}` : ''
@@ -129,11 +149,12 @@
   });
 
   // Orden de la vitrina del inicio: lo recién llegado primero, luego una selección variada y el resto
-  const PRIMERO = [48, 46, 60, 53, 47, 63, 58, 66, 73, 28, 14, 2, 30, 35, 4, 20, 36, 39, 12, 34, 29, 42, 45, 27, 44, 11, 41];
+  const PRIMERO = [78, 85, 84, 77, 83, 74, 75, 76, 48, 46, 60, 53, 47, 63, 58, 66, 73, 28, 14, 2, 30, 35, 4, 20, 36, 39, 12, 34, 29, 42, 45, 27, 44, 11, 41];
   const porN = (n) => CATALOGO.find((p) => p.n === n);
-  const ORDEN_INICIO = [...PRIMERO, ...CATALOGO.map((p) => p.n).filter((n) => !PRIMERO.includes(n))].filter(porN);
+  // los relojes tienen su propia sección: no entran a la vitrina de joyas
+  const ORDEN_INICIO = [...PRIMERO, ...CATALOGO.map((p) => p.n).filter((n) => !PRIMERO.includes(n))].filter((n) => porN(n) && !RELOJES[n]);
 
-  const NOMBRE_TIPO = { anillos: 'Anillos', aretes: 'Aretes', cadenas: 'Cadenas y dijes', pulseras: 'Pulseras', juegos: 'Sets' };
+  const NOMBRE_TIPO = { anillos: 'Anillos', aretes: 'Aretes', cadenas: 'Cadenas y dijes', pulseras: 'Pulseras', juegos: 'Sets', relojes: 'Relojes' };
   // precio 0 = aún sin confirmar por la clienta
   const pesos = (n) => (n > 0 ? '$' + Math.round(n).toLocaleString('es-CO') : '(precio pendiente)');
   const porId = (id) => CATALOGO.find((p) => p.id === id);
@@ -173,6 +194,120 @@
         </a>
         <button class="hueco__agregar" type="button" aria-label="Agregar ${p.nombre} a la bolsa" data-agregar data-id="${p.id}" data-nombre="${p.nombre}" data-precio="${p.precio}" data-variante="${p.variante}" data-img="${p.foto}"><svg aria-hidden="true"><use href="#i-mas"/></svg></button>
       </li>`).join('');
+  }
+
+  /* ---------- Relojes (inicio): carrete + esfera que señala el reloj que estás viendo ---------- */
+  const pistaRelojes = document.querySelector('[data-relojes]');
+  const esfera = document.querySelector('[data-esfera]');
+  if (pistaRelojes && esfera) {
+    const relojes = CATALOGO.filter((p) => p.material === 'reloj');
+    const N = relojes.length;
+    const paso = 360 / N;
+    pistaRelojes.innerHTML = relojes.map((p, i) => `
+      <article class="reloj" data-i="${i}" aria-label="${p.nombre}, ${pesos(p.precio)}">
+        <a class="reloj__foto" href="producto.html?id=${p.id}" tabindex="-1" aria-hidden="true">
+          <span class="reloj__sello rotulo">Nuevo</span>
+          <img src="${p.foto}" srcset="${p.foto} 800w, ${p.foto2x} 1086w" sizes="(min-width: 900px) 360px, 76vw" width="800" height="1000" loading="lazy" alt="">
+          <span class="reloj__brillo"></span>
+        </a>
+        <div class="reloj__info">
+          <p class="rotulo">Casio · ${p.para}</p>
+          <h3 class="reloj__nombre"><a href="producto.html?id=${p.id}">${p.nombre.replace(/^Casio /, '')}</a></h3>
+          <p class="reloj__precio">${pesos(p.precio)}</p>
+          <p class="reloj__datos">Resistente al agua · Garantía de ${p.garantia}</p>
+          <button class="reloj__agregar" type="button" data-agregar data-id="${p.id}" data-nombre="${p.nombre}" data-precio="${p.precio}" data-variante="${p.variante}" data-img="${p.foto}" aria-label="Añadir a la bolsa: ${p.nombre}"><svg aria-hidden="true"><use href="#i-mas"/></svg><span>Añadir a la bolsa</span></button>
+        </div>
+      </article>`).join('');
+
+    // La esfera: 60 marcas de minuto, una miniatura por reloj y una aguja que sigue al carrete
+    const marcas = Array.from({ length: 60 }, (_, k) => `<line x1="100" y1="${k % 5 ? 7 : 4}" x2="100" y2="${k % 5 ? 11 : 15}" transform="rotate(${k * 6} 100 100)"/>`).join('');
+    esfera.innerHTML = `
+      <svg class="esfera__marcas" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/>${marcas}</svg>
+      <span class="esfera__aguja" aria-hidden="true"></span>
+      ${relojes.map((p, i) => `<button class="esfera__punto" type="button" style="--a:${i * paso}deg" data-ir-reloj="${i}" aria-label="Ver ${p.nombre}"><img src="${p.foto}" width="800" height="1000" alt="" loading="lazy"></button>`).join('')}
+      <p class="esfera__lectura" aria-live="polite"><span class="rotulo" data-esfera-para></span><b data-esfera-nombre></b><span data-esfera-precio></span></p>`;
+    const puntos = [...esfera.querySelectorAll('[data-ir-reloj]')];
+    const tarjetas = [...pistaRelojes.querySelectorAll('.reloj')];
+    let activo = -1;
+    const pintarEsfera = () => {
+      const max = pistaRelojes.scrollWidth - pistaRelojes.clientWidth;
+      const avance = max > 0 ? pistaRelojes.scrollLeft / max : 0;
+      esfera.style.setProperty('--giro', `${avance * (N - 1) * paso}deg`);
+      const i = Math.round(avance * (N - 1));
+      if (i === activo) return;
+      activo = i;
+      const p = relojes[i];
+      puntos.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+      tarjetas.forEach((t, k) => t.classList.toggle('activo', k === i));
+      const lectura = esfera.querySelector('.esfera__lectura');
+      lectura.classList.remove('cambia'); void lectura.offsetWidth; lectura.classList.add('cambia');
+      esfera.querySelector('[data-esfera-para]').textContent = 'Casio · ' + p.para;
+      esfera.querySelector('[data-esfera-nombre]').textContent = p.nombre.replace(/^Casio /, '');
+      esfera.querySelector('[data-esfera-precio]').textContent = pesos(p.precio);
+    };
+    const irA = (i) => {
+      const t = tarjetas[i];
+      const izq = t.offsetLeft - (pistaRelojes.clientWidth - t.offsetWidth) / 2;
+      pistaRelojes.scrollTo({ left: izq, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    puntos.forEach((b, i) => b.addEventListener('click', () => irA(i)));
+    pistaRelojes.addEventListener('scroll', () => requestAnimationFrame(pintarEsfera), { passive: true });
+    window.addEventListener('resize', pintarEsfera);
+    pistaRelojes.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      irA(Math.max(0, Math.min(N - 1, activo + (e.key === 'ArrowRight' ? 1 : -1))));
+    });
+    // Con mouse se puede arrastrar (en el celular ya se desliza con el dedo)
+    let arrastre = null;
+    pistaRelojes.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.target.closest('button')) return;
+      arrastre = { x: e.clientX, izq: pistaRelojes.scrollLeft, movio: false };
+      pistaRelojes.classList.add('arrastrando');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!arrastre) return;
+      const dx = e.clientX - arrastre.x;
+      if (Math.abs(dx) > 4) arrastre.movio = true;
+      pistaRelojes.scrollLeft = arrastre.izq - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!arrastre) return;
+      const movio = arrastre.movio;
+      arrastre = null;
+      pistaRelojes.classList.remove('arrastrando');
+      if (movio) {
+        // al soltar, se acomoda en el reloj más cercano y no abre el enlace
+        pistaRelojes.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true });
+        const max = pistaRelojes.scrollWidth - pistaRelojes.clientWidth;
+        irA(Math.round((max > 0 ? pistaRelojes.scrollLeft / max : 0) * (N - 1)));
+      }
+    });
+    // El botón dice "Añadido" un momento (el ícono lo cambia main.js)
+    pistaRelojes.addEventListener('click', (e) => {
+      const b = e.target.closest('.reloj__agregar');
+      if (!b) return;
+      const t = b.querySelector('span');
+      t.textContent = 'Añadido';
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { t.textContent = 'Añadir a la bolsa'; }, 1400);
+    });
+    pintarEsfera();
+  }
+
+  /* ---------- El reloj del título: marca la hora real de quien visita ---------- */
+  const mini = document.querySelector('[data-minireloj]');
+  if (mini) {
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tic = () => {
+      const d = new Date();
+      const s = d.getSeconds(), m = d.getMinutes() + s / 60, h = (d.getHours() % 12) + m / 60;
+      mini.style.setProperty('--h', `${h * 30}deg`);
+      mini.style.setProperty('--m', `${m * 6}deg`);
+      mini.style.setProperty('--s', `${s * 6}deg`);
+    };
+    tic();
+    if (!quieto) setInterval(tic, 1000); else mini.classList.add('quieto');
   }
 
   document.querySelectorAll('[data-total-piezas]').forEach((el) => { el.textContent = CATALOGO.length; });
@@ -220,6 +355,19 @@
     document.querySelectorAll('input[name="material"]').forEach((el) => { el.value = p.material === 'oro' ? 'Oro laminado 18k' : 'Plata 925'; });
     document.querySelectorAll('[data-solo-plata]').forEach((el) => { el.hidden = p.material !== 'plata'; });
     document.querySelectorAll('[data-solo-anillo]').forEach((el) => { el.hidden = p.tipo !== 'anillos'; });
+    // Relojes: el certificado habla de marca, agua y garantía (no de metal ni piedra)
+    if (p.material === 'reloj') {
+      poner('[data-ficha-coleccion]', 'Relojes');
+      document.querySelectorAll('input[name="material"]').forEach((el) => { el.value = 'Casio'; });
+      const metal = document.querySelector('[data-material-elegido]');
+      const piedra = document.querySelector('[data-ficha-piedra]');
+      if (metal) metal.previousElementSibling.textContent = 'Marca';
+      if (piedra) { piedra.previousElementSibling.textContent = 'Para'; piedra.textContent = p.para; }
+      const dl = metal && metal.closest('dl');
+      if (dl) dl.insertAdjacentHTML('beforeend', `<dt>Agua</dt><dd>Resistente</dd><dt>Garantía</dt><dd>${p.garantia}</dd>`);
+      const ref = document.querySelector('.certificado__cabeza span');
+      if (ref) ref.textContent = 'Ficha del reloj';
+    }
     // "Combínalo con": 4 piezas del mismo material, de otro tipo primero
     const rel = CATALOGO.filter((x) => x.id !== p.id && x.material === p.material)
       .sort((a, b) => (a.tipo === p.tipo) - (b.tipo === p.tipo) || a.n - b.n).slice(0, 4);

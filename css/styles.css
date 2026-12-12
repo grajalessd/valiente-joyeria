@@ -1454,3 +1454,112 @@ h1, h2, h3 { line-height: 1.04; letter-spacing: -.012em; }
 @media (min-width: 900px) {
   .nos-valen { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); column-gap: clamp(3rem, 6vw, 6rem); align-items: end; }
   .nos-valen__texto { padding-bottom: 1rem; }}
+
+/* =========================================================
+   RELOJES (dic-2026): "Es hora de estrenar"
+   La "o" del título es un reloj con la hora real; el carrete se maneja con una esfera:
+   cada reloj es una marca de la esfera y la aguja del bisel sigue lo que estás viendo.
+   ========================================================= */
+.relojes { background: var(--noche); color: var(--marfil); padding: clamp(4.5rem, 11vw, 8rem) 0; overflow: hidden; }
+.relojes :focus-visible { outline-color: var(--esmeralda-viva); }
+.relojes__grid { display: grid; gap: 2rem; }
+.relojes__nuevo { color: var(--arena); display: flex; align-items: center; gap: .8rem; }
+.relojes__nuevo::after { content: ""; width: 3rem; height: 1px; background: currentColor; opacity: .6; }
+.relojes__titulo { font-size: clamp(2.9rem, 10vw, 6.2rem); line-height: .95; letter-spacing: -.02em; margin-top: .8rem; }
+.relojes__intro { color: rgba(255, 245, 235, .78); max-width: 30ch; margin-top: 1.2rem; font-size: 1.05rem; }
+.relojes__pie { text-align: center; font-size: .95rem; color: rgba(255, 245, 235, .7); }
+.relojes__pie a { color: var(--marfil); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.relojes__pie a:hover { color: var(--arena); }
+
+/* la "o" que es un reloj */
+.minireloj { position: relative; display: inline-block; width: .5em; height: .5em; margin: 0 .03em; border: .055em solid currentColor; border-radius: 50%; vertical-align: baseline; }
+.minireloj i { position: absolute; left: 50%; bottom: 50%; width: .045em; border-radius: 1px; background: currentColor; transform-origin: 50% 100%; }
+.minireloj__h { height: .13em; transform: translateX(-50%) rotate(var(--h, 300deg)); }
+.minireloj__m { height: .19em; transform: translateX(-50%) rotate(var(--m, 60deg)); }
+.minireloj__s { height: .2em; width: .02em !important; background: var(--naranja) !important; transform: translateX(-50%) rotate(var(--s, 180deg)); }
+.minireloj.quieto .minireloj__s { display: none; }
+
+/* carrete */
+.relojes__pista {
+  display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: .5rem 12% 1rem; margin-inline: calc(var(--gutter) * -1); cursor: grab; outline-offset: -4px;
+}
+.relojes__pista::-webkit-scrollbar { display: none; }
+.relojes__pista.arrastrando { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.relojes__pista.arrastrando img { pointer-events: none; }
+.reloj { flex: 0 0 76%; scroll-snap-align: center; display: grid; gap: 1.1rem; transform: scale(.93); transform-origin: 50% 40%; transition: transform .8s var(--ease); }
+.reloj.activo { transform: none; }
+/* el que no está al frente se apaga solo en la foto (el texto sigue legible) */
+.reloj__foto img { opacity: .45; }
+.reloj.activo .reloj__foto img { opacity: 1; }
+.reloj__foto { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; clip-path: var(--faceta); background: #1a1714; }
+.reloj__foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), opacity .6s var(--ease); }
+.reloj__sello { position: absolute; top: 1rem; left: 1rem; z-index: 2; background: var(--naranja); color: var(--marfil); padding: .35rem .75rem; clip-path: var(--faceta-chica); font-size: .62rem; }
+/* reflejo del cristal: cruza la foto cuando el reloj llega al centro (y al pasar el mouse) */
+.reloj__brillo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 251, 246, .38) 50%, transparent 62%); transform: translateX(-120%); }
+.reloj.activo .reloj__brillo { animation: reflejo 1.4s .25s var(--ease-suave) both; }
+@keyframes reflejo { to { transform: translateX(120%); } }
+@media (hover: hover) {
+  .reloj__foto:hover img { transform: scale(1.04); }
+  .reloj__foto:hover .reloj__brillo { animation: reflejo 1.1s var(--ease-suave) both; }
+}
+.reloj__info { display: grid; gap: .35rem; justify-items: start; }
+.reloj__info .rotulo { color: var(--arena); font-size: .64rem; }
+.reloj__nombre { font-size: clamp(1.45rem, 5vw, 1.8rem); line-height: 1.1; }
+.reloj__nombre a:hover { color: var(--arena); }
+.reloj__precio { font-size: 1.2rem; color: var(--arena); }
+.reloj__datos { font-size: .88rem; color: rgba(255, 245, 235, .72); }
+.reloj__agregar {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 46px; margin-top: .5rem; padding: 0 1.3rem;
+  font-family: var(--f-sans); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--marfil); border: 1px solid rgba(230, 212, 190, .55); clip-path: var(--faceta-chica);
+  transition: background .4s var(--ease), color .4s var(--ease), border-color .4s;
+}
+.reloj__agregar svg { width: 16px; height: 16px; }
+.reloj__agregar:hover, .reloj__agregar.listo { background: var(--arena); color: var(--tinta); border-color: var(--arena); }
+
+/* la esfera que maneja el carrete */
+.esfera { position: relative; width: min(300px, 80vw); aspect-ratio: 1; margin-inline: auto; container-type: inline-size; --giro: 0deg; }
+.esfera__marcas { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--arena); stroke-width: 1; }
+.esfera__marcas circle { opacity: .35; }
+.esfera__marcas line { opacity: .55; }
+.esfera__aguja { position: absolute; inset: 0; transform: rotate(var(--giro)); transition: transform .35s var(--ease); pointer-events: none; }
+.esfera__aguja::before { content: ""; position: absolute; left: 50%; top: -1.5%; width: 4px; height: 9.5%; background: var(--naranja); border-radius: 2px; transform: translateX(-50%); }
+
+.esfera__punto {
+  position: absolute; left: 50%; top: 50%; width: 19cqw; height: 19cqw; min-width: 44px; min-height: 44px; padding: 0; border-radius: 50%; overflow: hidden;
+  transform: translate(-50%, -50%) rotate(var(--a)) translateY(-31cqw) rotate(calc(var(--a) * -1)) scale(.86);
+  box-shadow: 0 0 0 1px rgba(230, 212, 190, .35); filter: grayscale(.6) brightness(.75);
+  transition: transform .6s var(--ease), box-shadow .4s, filter .5s;
+}
+.esfera__punto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.7); }
+.esfera__punto[aria-current="true"] { transform: translate(-50%, -50%) rotate(var(--a)) translateY(-31cqw) rotate(calc(var(--a) * -1)) scale(1.08); box-shadow: 0 0 0 2px var(--naranja); filter: none; }
+.esfera__punto:hover { filter: none; }
+.esfera__lectura { position: absolute; left: 50%; top: 50%; width: 40%; transform: translate(-50%, -50%); text-align: center; display: grid; gap: .2rem; justify-items: center; }
+.esfera__lectura .rotulo { font-size: .52rem; color: var(--arena); letter-spacing: .12em; }
+.esfera__lectura b { font-family: var(--f-display); font-weight: 400; font-size: clamp(.85rem, 5.2cqw, 1.05rem); line-height: 1.15; }
+.esfera__lectura span:last-child { font-size: .8rem; color: rgba(255, 245, 235, .75); }
+.esfera__lectura.cambia { animation: lectura .55s var(--ease) both; }
+@keyframes lectura { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } }
+
+@media (min-width: 900px) {
+  .relojes__grid { grid-template-columns: minmax(320px, 430px) minmax(0, 1fr); grid-template-areas: "cabeza pista" "esfera pista" "pie pie"; column-gap: 3rem; row-gap: 2.4rem; align-items: start; }
+  .relojes__cabeza { grid-area: cabeza; }
+  .relojes__titulo { font-size: clamp(3.6rem, 5.4vw, 5rem); }
+  .relojes__pista { grid-area: pista; margin-inline: 0 calc(var(--gutter) * -1); padding-inline: 2rem 24%; scroll-padding-inline: 2rem; }
+  .reloj { flex-basis: min(360px, 62%); scroll-snap-align: start; }
+  .esfera { grid-area: esfera; width: 340px; margin: 0; }
+  .relojes__pie { grid-area: pie; }
+}
+
+/* portada: aviso de lo nuevo; menú: marca "Nuevo" */
+.ventana__nuevo { display: inline-flex; align-items: center; gap: .7rem; color: var(--hueso); font-size: 1rem; padding-bottom: .25rem; border-bottom: 1px solid rgba(255, 251, 246, .5); transition: border-color .4s, gap .4s var(--ease); }
+.ventana__nuevo .rotulo { background: var(--naranja); color: var(--marfil); padding: .25rem .55rem; clip-path: var(--faceta-chica); font-size: .6rem; }
+.ventana__nuevo:hover { border-color: var(--hueso); gap: .95rem; }
+@media (min-width: 900px) { .ventana__nuevo { grid-column: 1 / -1; justify-self: start; } }
+.opcion-menu__nuevo { font-size: .62rem; vertical-align: super; color: var(--arena); letter-spacing: .14em; margin-left: .3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reloj, .esfera__aguja, .esfera__punto { transition: none; }
+  .reloj.activo .reloj__brillo, .reloj__foto:hover .reloj__brillo, .esfera__lectura.cambia { animation: none; }
+}

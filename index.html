@@ -143,6 +143,7 @@
     <ul class="menu__lista">
       <li style="--i:0"><a class="opcion-menu" href="#materiales" data-cerrar-menu>Materiales</a></li>
       <li style="--i:1"><a class="opcion-menu" href="#vitrina" data-cerrar-menu>La vitrina</a></li>
+      <li style="--i:1.5"><a class="opcion-menu" href="#relojes" data-cerrar-menu>Relojes <span class="opcion-menu__nuevo rotulo">Nuevo</span></a></li>
       <li style="--i:2"><a class="opcion-menu" href="#piedra" data-cerrar-menu>Historia de las esmeraldas</a></li>
       <li style="--i:3"><a class="opcion-menu" href="#pedir" data-cerrar-menu>Cómo pedir</a></li>
       <li style="--i:4"><a class="opcion-menu" href="nosotros.html">Quiénes somos</a></li>
@@ -189,6 +190,7 @@
       <div class="ventana__lema">
         <h1>El lujo<br>de <i>ser tú</i></h1>
         <a class="boton boton--claro" href="#vitrina"><span>Ver la vitrina</span><span class="flecha" aria-hidden="true">→</span></a>
+        <a class="ventana__nuevo" href="#relojes"><span class="rotulo">Nuevo</span> Llegaron los relojes <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -234,6 +236,20 @@
         <a class="boton boton--claro" href="coleccion.html"><span>Ver toda la colección</span><span class="flecha" aria-hidden="true">→</span></a>
         <a class="ig-enlace" href="https://www.instagram.com/joyeria.valientte/" target="_blank" rel="noopener"><span class="ig-enlace__icono"><svg aria-hidden="true"><use href="#i-instagram"/></svg></span><span class="ig-enlace__texto"><span class="rotulo">En Instagram</span>Cada pieza, en quien la luce</span></a>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ 2b. RELOJES (nuevo, dic-2026): carrete + esfera que señala el reloj que ves. Los pinta js/catalogo.js ============ -->
+  <section class="relojes" id="relojes" aria-labelledby="titulo-relojes">
+    <div class="contenedor relojes__grid">
+      <div class="relojes__cabeza">
+        <p class="rotulo relojes__nuevo aparecer">Nuevo en Valientte</p>
+        <h2 class="relojes__titulo aparecer" id="titulo-relojes" aria-label="Es hora de estrenar">Es h<span class="minireloj" data-minireloj aria-hidden="true"><i class="minireloj__h"></i><i class="minireloj__m"></i><i class="minireloj__s"></i></span>ra<br>de estrenar</h2>
+        <p class="relojes__intro aparecer">Relojes Casio resistentes al agua, con un año de garantía.</p>
+      </div>
+      <div class="relojes__pista" data-relojes tabindex="0" aria-label="Relojes: desliza para verlos o usa las flechas"></div>
+      <div class="esfera aparecer" data-esfera></div>
+      <p class="relojes__pie"><a href="https://wa.link/c60ecp" target="_blank" rel="noopener" data-wa-msg="Hola Valientte, quiero saber qué otros relojes tienen.">¿Buscas otro modelo? Pregúntanos</a></p>
     </div>
   </section>
 
@@ -426,6 +442,7 @@
         <ul>
           <li><a href="#materiales">Materiales</a></li>
           <li><a href="coleccion.html">Catálogo completo</a></li>
+          <li><a href="#relojes">Relojes</a></li>
           <li><a href="nosotros.html">Quiénes somos</a></li>
         </ul>
       </div>

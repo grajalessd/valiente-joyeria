@@ -77,7 +77,7 @@
     salidaCantidad.textContent = cantidad;
     pedirWhatsApp.href = urlWhatsApp(
       // UNA sola línea por pieza (antes eran 3 viñetas y parecían 3 productos) + enlace para que sepan cuál es
-      `Hola Valientte, me enamoré de esta joya:\n\n• ${cantidad > 1 ? `${cantidad} × ` : ''}${ficha.dataset.nombre} · ${ficha.dataset.variante}${s.talla ? ` · Talla ${s.talla}` : ''} · ${pesos(s.precio * cantidad)}\n\n¿Está disponible?${/^https?:/.test(location.href) ? `\n${location.href.split('#')[0]}` : ''}`
+      `Hola Valientte, me enamoré de ${ficha.dataset.tipo === 'relojes' ? 'este reloj' : 'esta joya'}:\n\n• ${cantidad > 1 ? `${cantidad} × ` : ''}${ficha.dataset.nombre}${ficha.dataset.tipo === 'relojes' ? ` · Para ${ficha.dataset.variante.split('· ')[1]}` : ` · ${ficha.dataset.variante}`}${s.talla ? ` · Talla ${s.talla}` : ''} · ${pesos(s.precio * cantidad)}\n\n¿Está disponible?${/^https?:/.test(location.href) ? `\n${location.href.split('#')[0]}` : ''}`
     );
   }
 
