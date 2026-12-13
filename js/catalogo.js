@@ -114,7 +114,7 @@
     [98, 'topos-bandas-baguette', 'Topos Bandas baguette', 84000, 'aretes', 'ti', 'Dos bandas cruzadas de circones en talla baguette, bordeadas de circones finos, en plata 925.'],
     [99, 'topos-cruz-verde', 'Topos Cruz verde', 64000, 'aretes', 'mama grado', 'Cruces de circones verdes, en plata 925.'],
     // RELOJES (dic-2026). Para quién, garantía y marca: lista RELOJES de abajo.
-    [100, 'reloj-tempus-bicolor-cuadrado', 'Tempus Bicolor cuadrado', 300000, 'relojes', 'ti cumple', 'Caja cuadrada con bisel dorado, esfera blanca con números romanos y fecha, cristal de zafiro y pulso de acero plateado y dorado. Resistente al agua.'],
+    [100, 'reloj-tempus-bicolor-cuadrado', 'Tempus Bicolor cuadrado', 300000, 'relojes', 'ti cumple', 'Caja cuadrada con bisel dorado, esfera blanca con números romanos y fecha y pulso de acero plateado y dorado. Resistente al agua.'],
     [79, 'reloj-casio-cronografo-vino', 'Casio Cronógrafo vino', 250000, 'relojes', 'ti cumple', 'Esfera plateada con bisel y subesferas color vino, correa de cuero. Resistente al agua.'],
     [80, 'reloj-casio-clasico-negro', 'Casio Clásico negro y dorado', 200000, 'relojes', 'ti cumple', 'Esfera negra, caja dorada y correa de cuero negro. Resistente al agua.'],
     [81, 'reloj-casio-bicolor', 'Casio Bicolor', 200000, 'relojes', 'ti cumple', 'Caja y pulso en plateado y dorado, con esfera clara. Resistente al agua.'],
@@ -138,7 +138,7 @@
   // Foto "puesta" (en la mano) de algunas piezas: aparece al pasar el mouse y como 2.ª foto en la ficha
   const PUESTA = [19, 35, 39, 45];
   // Versión de foto: al REEMPLAZAR la foto de una pieza, subir su número aquí (si no, el navegador muestra la vieja)
-  const FOTO_V = { 3: 2, 4: 2, 27: 2, 28: 2, 31: 2, 35: 2, 38: 2, 40: 2, 43: 2 };
+  const FOTO_V = { 100: 2, 3: 2, 4: 2, 27: 2, 28: 2, 31: 2, 35: 2, 38: 2, 40: 2, 43: 2 };
   const CATALOGO = DATOS.filter((d) => !AGOTADAS.includes(d[0])).map(([n, id, nombre, precio, tipo, momentos, desc]) => {
     const esm = ESMERALDAS.includes(n);
     const oro = ORO.includes(n);
