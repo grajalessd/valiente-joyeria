@@ -113,7 +113,8 @@
     [97, 'topos-princesa-colgante', 'Topos Princesa colgante', 88000, 'aretes', 'ti cumple', 'Circón cuadrado en talla princesa que cuelga de una barra de circones, en plata 925.'],
     [98, 'topos-bandas-baguette', 'Topos Bandas baguette', 84000, 'aretes', 'ti', 'Dos bandas cruzadas de circones en talla baguette, bordeadas de circones finos, en plata 925.'],
     [99, 'topos-cruz-verde', 'Topos Cruz verde', 64000, 'aretes', 'mama grado', 'Cruces de circones verdes, en plata 925.'],
-    // RELOJES Casio (dic-2026). Para quién y garantía: lista RELOJES de abajo.
+    // RELOJES (dic-2026). Para quién, garantía y marca: lista RELOJES de abajo.
+    [100, 'reloj-tiempus-bicolor-cuadrado', 'Tiempus Bicolor cuadrado', 300000, 'relojes', 'ti cumple', 'Caja cuadrada con bisel dorado, esfera blanca con números romanos y fecha, cristal de zafiro y pulso de acero plateado y dorado. Resistente al agua.'],
     [79, 'reloj-casio-cronografo-vino', 'Casio Cronógrafo vino', 250000, 'relojes', 'ti cumple', 'Esfera plateada con bisel y subesferas color vino, correa de cuero. Resistente al agua.'],
     [80, 'reloj-casio-clasico-negro', 'Casio Clásico negro y dorado', 200000, 'relojes', 'ti cumple', 'Esfera negra, caja dorada y correa de cuero negro. Resistente al agua.'],
     [81, 'reloj-casio-bicolor', 'Casio Bicolor', 200000, 'relojes', 'ti cumple', 'Caja y pulso en plateado y dorado, con esfera clara. Resistente al agua.'],
@@ -129,8 +130,8 @@
   // El estuche del inicio muestra seis (cabe justo en 3 columnas); el resto está en la vitrina y en la colección
   const ESTUCHE = [30, 29, 28, 48, 53, 58];
   const ORO = [46, 74, 78, 83, 85, 87];
-  // Relojes: para quién (lo dice la clienta) y garantía
-  const RELOJES = { 79: ['Hombre', '1 año en la maquinaria'], 80: ['Unisex', '1 año'], 81: ['Mujer', '1 año'], 82: ['Hombre', '1 año'] };
+  // Relojes: para quién (lo dice la clienta), garantía ('' = sin confirmar, no se muestra) y marca
+  const RELOJES = { 79: ['Hombre', '1 año en la maquinaria', 'Casio'], 80: ['Unisex', '1 año', 'Casio'], 81: ['Mujer', '1 año', 'Casio'], 82: ['Hombre', '1 año', 'Casio'], 100: ['Mujer', '', 'Tiempus'] };
   const NUEVAS = [46, 47, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 76, 77, 78, 83, 84, 85, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99];
   // Piezas sin piedra (solo metal): el rótulo no dice "circones"
   const SIN_PIEDRA = [23, 32, 42, 74, 85, 87];
@@ -149,10 +150,11 @@
     return {
       n, id, nombre, precio, tipo,
       material: reloj ? 'reloj' : esm ? 'esmeraldas' : oro ? 'oro' : 'plata',
-      rotulo: reloj ? 'Casio · ' + reloj[0] : esm ? ESM : oro ? (sinPiedra ? 'Oro laminado 18k' : 'Oro laminado 18k · Circones') : sinPiedra ? 'Plata 925' : PLATA,
-      variante: reloj ? 'Reloj Casio · ' + reloj[0] : esm ? 'Plata 925 · Esmeralda natural' : oro ? 'Oro laminado 18k' : 'Plata 925',
+      rotulo: reloj ? reloj[2] + ' · ' + reloj[0] : esm ? ESM : oro ? (sinPiedra ? 'Oro laminado 18k' : 'Oro laminado 18k · Circones') : sinPiedra ? 'Plata 925' : PLATA,
+      variante: reloj ? 'Reloj ' + reloj[2] + ' · ' + reloj[0] : esm ? 'Plata 925 · Esmeralda natural' : oro ? 'Oro laminado 18k' : 'Plata 925',
       para: reloj ? reloj[0] : '',
       garantia: reloj ? reloj[1] : '',
+      marca: reloj ? reloj[2] : '',
       momentos: momentos.split(' '),
       desc: desc || (sinPiedra ? 'Pieza en plata 925.' : 'Pieza en plata 925 con circones.'),
       sello: reloj ? 'Nuevo' : esm ? 'Esmeralda natural' : NUEVAS.includes(n) ? 'Recién llegado' : '',
@@ -225,10 +227,10 @@
           <span class="reloj__brillo"></span>
         </a>
         <div class="reloj__info">
-          <p class="rotulo">Casio · ${p.para}</p>
-          <h3 class="reloj__nombre"><a href="producto.html?id=${p.id}">${p.nombre.replace(/^Casio /, '')}</a></h3>
+          <p class="rotulo">${p.marca} · ${p.para}</p>
+          <h3 class="reloj__nombre"><a href="producto.html?id=${p.id}">${p.nombre.replace(p.marca + ' ', '')}</a></h3>
           <p class="reloj__precio">${pesos(p.precio)}</p>
-          <p class="reloj__datos">Resistente al agua · Garantía de ${p.garantia}</p>
+          <p class="reloj__datos">Resistente al agua${p.garantia ? ' · Garantía de ' + p.garantia : ''}</p>
           <button class="reloj__agregar" type="button" data-agregar data-id="${p.id}" data-nombre="${p.nombre}" data-precio="${p.precio}" data-variante="${p.variante}" data-img="${p.foto}" aria-label="Añadir a la bolsa: ${p.nombre}"><svg aria-hidden="true"><use href="#i-mas"/></svg><span>Añadir a la bolsa</span></button>
         </div>
       </article>`).join('');
@@ -255,8 +257,8 @@
       tarjetas.forEach((t, k) => t.classList.toggle('activo', k === i));
       const lectura = esfera.querySelector('.esfera__lectura');
       lectura.classList.remove('cambia'); void lectura.offsetWidth; lectura.classList.add('cambia');
-      esfera.querySelector('[data-esfera-para]').textContent = 'Casio · ' + p.para;
-      esfera.querySelector('[data-esfera-nombre]').textContent = p.nombre.replace(/^Casio /, '');
+      esfera.querySelector('[data-esfera-para]').textContent = p.marca + ' · ' + p.para;
+      esfera.querySelector('[data-esfera-nombre]').textContent = p.nombre.replace(p.marca + ' ', '');
       esfera.querySelector('[data-esfera-precio]').textContent = pesos(p.precio);
     };
     const irA = (i) => {
@@ -372,13 +374,13 @@
     // Relojes: el certificado habla de marca, agua y garantía (no de metal ni piedra)
     if (p.material === 'reloj') {
       poner('[data-ficha-coleccion]', 'Relojes');
-      document.querySelectorAll('input[name="material"]').forEach((el) => { el.value = 'Casio'; });
+      document.querySelectorAll('input[name="material"]').forEach((el) => { el.value = p.marca; });
       const metal = document.querySelector('[data-material-elegido]');
       const piedra = document.querySelector('[data-ficha-piedra]');
       if (metal) metal.previousElementSibling.textContent = 'Marca';
       if (piedra) { piedra.previousElementSibling.textContent = 'Para'; piedra.textContent = p.para; }
       const dl = metal && metal.closest('dl');
-      if (dl) dl.insertAdjacentHTML('beforeend', `<dt>Agua</dt><dd>Resistente</dd><dt>Garantía</dt><dd>${p.garantia}</dd>`);
+      if (dl) dl.insertAdjacentHTML('beforeend', `<dt>Agua</dt><dd>Resistente</dd>${p.garantia ? `<dt>Garantía</dt><dd>${p.garantia}</dd>` : ''}`);
       const ref = document.querySelector('.certificado__cabeza span');
       if (ref) ref.textContent = 'Ficha del reloj';
     }
