@@ -114,7 +114,7 @@
     [98, 'topos-bandas-baguette', 'Topos Bandas baguette', 84000, 'aretes', 'ti', 'Dos bandas cruzadas de circones en talla baguette, bordeadas de circones finos, en plata 925.'],
     [99, 'topos-cruz-verde', 'Topos Cruz verde', 64000, 'aretes', 'mama grado', 'Cruces de circones verdes, en plata 925.'],
     // RELOJES (dic-2026). Para quién, garantía y marca: lista RELOJES de abajo.
-    [100, 'reloj-tiempus-bicolor-cuadrado', 'Tiempus Bicolor cuadrado', 300000, 'relojes', 'ti cumple', 'Caja cuadrada con bisel dorado, esfera blanca con números romanos y fecha, cristal de zafiro y pulso de acero plateado y dorado. Resistente al agua.'],
+    [100, 'reloj-tempus-bicolor-cuadrado', 'Tempus Bicolor cuadrado', 300000, 'relojes', 'ti cumple', 'Caja cuadrada con bisel dorado, esfera blanca con números romanos y fecha, cristal de zafiro y pulso de acero plateado y dorado. Resistente al agua.'],
     [79, 'reloj-casio-cronografo-vino', 'Casio Cronógrafo vino', 250000, 'relojes', 'ti cumple', 'Esfera plateada con bisel y subesferas color vino, correa de cuero. Resistente al agua.'],
     [80, 'reloj-casio-clasico-negro', 'Casio Clásico negro y dorado', 200000, 'relojes', 'ti cumple', 'Esfera negra, caja dorada y correa de cuero negro. Resistente al agua.'],
     [81, 'reloj-casio-bicolor', 'Casio Bicolor', 200000, 'relojes', 'ti cumple', 'Caja y pulso en plateado y dorado, con esfera clara. Resistente al agua.'],
@@ -131,7 +131,7 @@
   const ESTUCHE = [30, 29, 28, 48, 53, 58];
   const ORO = [46, 74, 78, 83, 85, 87];
   // Relojes: para quién (lo dice la clienta), garantía ('' = sin confirmar, no se muestra) y marca
-  const RELOJES = { 79: ['Hombre', '1 año en la maquinaria', 'Casio'], 80: ['Unisex', '1 año', 'Casio'], 81: ['Mujer', '1 año', 'Casio'], 82: ['Hombre', '1 año', 'Casio'], 100: ['Mujer', '', 'Tiempus'] };
+  const RELOJES = { 79: ['Hombre', '1 año en la maquinaria', 'Casio'], 80: ['Unisex', '1 año', 'Casio'], 81: ['Mujer', '1 año', 'Casio'], 82: ['Hombre', '1 año', 'Casio'], 100: ['Mujer', '', 'Tempus'] };
   const NUEVAS = [46, 47, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 76, 77, 78, 83, 84, 85, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99];
   // Piezas sin piedra (solo metal): el rótulo no dice "circones"
   const SIN_PIEDRA = [23, 32, 42, 74, 85, 87];
