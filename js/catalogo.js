@@ -241,15 +241,36 @@
       <svg class="esfera__marcas" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/>${marcas}</svg>
       <span class="esfera__aguja" aria-hidden="true"></span>
       ${relojes.map((p, i) => `<button class="esfera__punto" type="button" style="--a:${i * paso}deg" data-ir-reloj="${i}" aria-label="Ver ${p.nombre}"><img src="${p.foto}" width="800" height="1000" alt="" loading="lazy"></button>`).join('')}
-      <p class="esfera__lectura" aria-live="polite"><span class="rotulo" data-esfera-para></span><b data-esfera-nombre></b><span data-esfera-precio></span></p>`;
+      <p class="esfera__lectura" aria-live="polite"><span class="rotulo" data-esfera-para></span><b data-esfera-nombre></b><span data-esfera-precio></span></p>
+      <button class="corona corona--atras" type="button" data-corona="-1" aria-label="Reloj anterior"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 2 3.5 5l3 3"/></svg></button>
+      <button class="corona corona--adelante" type="button" data-corona="1" aria-label="Reloj siguiente"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 6.5 5l-3 3"/></svg></button>
+      <p class="esfera__ayuda rotulo" aria-hidden="true"><span class="con-dedo">Desliza o toca las coronas</span><span class="con-mouse">Gira la esfera o toca las coronas</span></p>`;
     const puntos = [...esfera.querySelectorAll('[data-ir-reloj]')];
     const tarjetas = [...pistaRelojes.querySelectorAll('.reloj')];
     let activo = -1;
-    const pintarEsfera = () => {
+    // Dónde queda el carrete cuando cada reloj está al frente (centrado en el celular, a la izquierda en computador)
+    let cachePos = null;
+    const posiciones = () => cachePos || (cachePos = medir());
+    const medir = () => {
       const max = pistaRelojes.scrollWidth - pistaRelojes.clientWidth;
-      const avance = max > 0 ? pistaRelojes.scrollLeft / max : 0;
-      esfera.style.setProperty('--giro', `${avance * (N - 1) * paso}deg`);
-      const i = Math.round(avance * (N - 1));
+      const cs = getComputedStyle(pistaRelojes);
+      const centrado = getComputedStyle(tarjetas[0]).scrollSnapAlign.includes('center');
+      const margen = parseFloat(cs.scrollPaddingLeft) || 0;
+      return tarjetas.map((t) => {
+        const x = centrado ? t.offsetLeft - (pistaRelojes.clientWidth - t.offsetWidth) / 2 : t.offsetLeft - margen;
+        return Math.max(0, Math.min(max, x));
+      });
+    };
+    const pintarEsfera = () => {
+      const pos = posiciones();
+      const x = pistaRelojes.scrollLeft;
+      // la aguja avanza entre marca y marca según lo que se haya deslizado
+      let k = 0;
+      while (k < N - 2 && x > pos[k + 1]) k++;
+      const tramo = N > 1 ? Math.max(0, Math.min(1, (x - pos[k]) / ((pos[k + 1] - pos[k]) || 1))) : 0;
+      esfera.style.setProperty('--giro', `${(k + tramo) * paso}deg`);
+      let i = 0;
+      pos.forEach((p, n) => { if (Math.abs(p - x) < Math.abs(pos[i] - x)) i = n; });
       if (i === activo) return;
       activo = i;
       const p = relojes[i];
@@ -262,13 +283,50 @@
       esfera.querySelector('[data-esfera-precio]').textContent = pesos(p.precio);
     };
     const irA = (i) => {
-      const t = tarjetas[i];
-      const izq = t.offsetLeft - (pistaRelojes.clientWidth - t.offsetWidth) / 2;
-      pistaRelojes.scrollTo({ left: izq, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      i = (i + N) % N; // al pasar del último vuelve al primero, como una vuelta completa de la esfera
+      pistaRelojes.scrollTo({ left: posiciones()[i], behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     puntos.forEach((b, i) => b.addEventListener('click', () => irA(i)));
-    pistaRelojes.addEventListener('scroll', () => requestAnimationFrame(pintarEsfera), { passive: true });
-    window.addEventListener('resize', pintarEsfera);
+    // Las coronas: una lleva al anterior y otra al siguiente; se hunden al pulsarlas
+    esfera.querySelectorAll('[data-corona]').forEach((b) => b.addEventListener('click', () => {
+      irA(activo + Number(b.dataset.corona));
+      b.classList.remove('pulsada'); void b.offsetWidth; b.classList.add('pulsada');
+    }));
+    // Con mouse, el bisel también se gira: la aguja salta al reloj más cercano a donde apuntas
+    let bisel = false;
+    const apuntar = (e) => {
+      const r = esfera.getBoundingClientRect();
+      const ang = (Math.atan2(e.clientX - (r.left + r.width / 2), (r.top + r.height / 2) - e.clientY) * 180 / Math.PI + 360) % 360;
+      const i = Math.round(ang / paso) % N;
+      if (i !== activo) irA(i);
+    };
+    esfera.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button')) return;
+      e.preventDefault();
+      bisel = true;
+      esfera.classList.add('girando');
+      esfera.setPointerCapture(e.pointerId);
+      apuntar(e);
+    });
+    esfera.addEventListener('pointermove', (e) => { if (bisel) apuntar(e); });
+    const soltarBisel = () => { bisel = false; esfera.classList.remove('girando'); };
+    esfera.addEventListener('pointerup', soltarBisel);
+    esfera.addEventListener('pointercancel', soltarBisel);
+    // Tocar un reloj de lado lo trae al frente (el del frente sí abre su ficha)
+    pistaRelojes.addEventListener('click', (e) => {
+      const t = e.target.closest('.reloj');
+      if (!t || t.classList.contains('activo') || e.target.closest('button')) return;
+      e.preventDefault();
+      irA(Number(t.dataset.i));
+    });
+    // un solo dibujo por cuadro; las medidas se rehacen solo si cambia el tamaño
+    let pendiente = false;
+    pistaRelojes.addEventListener('scroll', () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => { pendiente = false; pintarEsfera(); });
+    }, { passive: true });
+    new ResizeObserver(() => { cachePos = null; pintarEsfera(); }).observe(pistaRelojes);
     pistaRelojes.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
@@ -278,26 +336,31 @@
     let arrastre = null;
     pistaRelojes.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.target.closest('button')) return;
-      arrastre = { x: e.clientX, izq: pistaRelojes.scrollLeft, movio: false };
+      arrastre = { x: e.clientX, izq: pistaRelojes.scrollLeft, desde: activo, dx: 0 };
       pistaRelojes.classList.add('arrastrando');
     });
     window.addEventListener('pointermove', (e) => {
       if (!arrastre) return;
-      const dx = e.clientX - arrastre.x;
-      if (Math.abs(dx) > 4) arrastre.movio = true;
-      pistaRelojes.scrollLeft = arrastre.izq - dx;
+      arrastre.dx = e.clientX - arrastre.x;
+      pistaRelojes.scrollLeft = arrastre.izq - arrastre.dx;
     });
     window.addEventListener('pointerup', () => {
       if (!arrastre) return;
-      const movio = arrastre.movio;
+      const { dx, desde } = arrastre;
       arrastre = null;
       pistaRelojes.classList.remove('arrastrando');
-      if (movio) {
-        // al soltar, se acomoda en el reloj más cercano y no abre el enlace
-        pistaRelojes.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true });
-        const max = pistaRelojes.scrollWidth - pistaRelojes.clientWidth;
-        irA(Math.round((max > 0 ? pistaRelojes.scrollLeft / max : 0) * (N - 1)));
-      }
+      if (Math.abs(dx) <= 4) return;
+      // al soltar no abre el enlace (el seguro se quita solo si el clic no llega)
+      const frenar = (e) => { e.preventDefault(); e.stopPropagation(); };
+      pistaRelojes.addEventListener('click', frenar, { capture: true, once: true });
+      setTimeout(() => pistaRelojes.removeEventListener('click', frenar, { capture: true }), 0);
+      // un empujón corto ya pasa al siguiente; uno largo llega al más cercano
+      const pos = posiciones();
+      const x = pistaRelojes.scrollLeft;
+      let i = activo;
+      pos.forEach((p, n) => { if (Math.abs(p - x) < Math.abs(pos[i] - x)) i = n; });
+      if (i === desde && Math.abs(dx) > 40) i = desde + (dx < 0 ? 1 : -1);
+      irA(Math.max(0, Math.min(N - 1, i)));
     });
     // El botón dice "Añadido" un momento (el ícono lo cambia main.js)
     pistaRelojes.addEventListener('click', (e) => {

@@ -1483,7 +1483,10 @@ h1, h2, h3 { line-height: 1.04; letter-spacing: -.012em; }
 .relojes__pista {
   display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   padding: .5rem 12% 1rem; margin-inline: calc(var(--gutter) * -1); cursor: grab; outline-offset: -4px;
+  position: relative; /* las tarjetas miden su lugar contra el carrete, no contra la página */
+  overscroll-behavior-x: contain;
 }
+.reloj:not(.activo) .reloj__foto { cursor: pointer; }
 .relojes__pista::-webkit-scrollbar { display: none; }
 .relojes__pista.arrastrando { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .relojes__pista.arrastrando img { pointer-events: none; }
@@ -1519,7 +1522,50 @@ h1, h2, h3 { line-height: 1.04; letter-spacing: -.012em; }
 .reloj__agregar:hover, .reloj__agregar.listo { background: var(--arena); color: var(--tinta); border-color: var(--arena); }
 
 /* la esfera que maneja el carrete */
-.esfera { position: relative; width: min(300px, 80vw); aspect-ratio: 1; margin-inline: auto; container-type: inline-size; --giro: 0deg; }
+.esfera { position: relative; width: min(270px, calc(100% - 6rem)); aspect-ratio: 1; margin: 0 auto 1.6rem; container-type: inline-size; --giro: 0deg; touch-action: pan-y; }
+@media (hover: hover) and (pointer: fine) {
+  .esfera { cursor: grab; }
+  .esfera.girando { cursor: grabbing; }
+}
+.esfera.girando, .esfera.girando * { user-select: none; }
+.esfera.girando .esfera__aguja { transition-duration: .2s; }
+
+/* las coronas: a lado y lado de la esfera, como en un reloj; se hunden al pulsarlas */
+.corona {
+  position: absolute; top: 50%; width: 46px; height: 60px; translate: 0 -50%; padding: 0;
+  color: var(--arena); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.corona--adelante { left: 100%; }
+.corona--atras { right: 100%; }
+.corona::before {
+  content: ""; position: absolute; top: 50%; width: 11px; height: 28px; margin-top: -14px; border-radius: 2px 3px 3px 2px;
+  background: repeating-linear-gradient(to bottom, var(--arena) 0 2px, rgba(230, 212, 190, .45) 2px 3px);
+  transition: transform .25s var(--ease), background .3s;
+}
+.corona--adelante::before { left: 1px; }
+.corona--atras::before { right: 1px; border-radius: 3px 2px 2px 3px; }
+.corona svg { position: absolute; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.corona--adelante svg { right: 5px; }
+.corona--atras svg { left: 5px; }
+.corona--adelante:active::before { transform: translateX(-3px); }
+.corona--atras:active::before { transform: translateX(3px); }
+.corona--adelante.pulsada::before { animation: hundir-adelante .32s var(--ease); }
+.corona--atras.pulsada::before { animation: hundir-atras .32s var(--ease); }
+@keyframes hundir-adelante { 40% { transform: translateX(-3px); } }
+@keyframes hundir-atras { 40% { transform: translateX(3px); } }
+@media (hover: hover) {
+  .corona:hover { color: var(--marfil); }
+  .corona:hover::before { background: repeating-linear-gradient(to bottom, var(--marfil) 0 2px, rgba(255, 245, 235, .5) 2px 3px); }
+  .corona--adelante:hover svg { transform: translateX(2px); }
+  .corona--atras:hover svg { transform: translateX(-2px); }
+}
+.corona:focus-visible { outline-offset: -2px; }
+.esfera__ayuda { position: absolute; left: 50%; top: calc(100% + .9rem); translate: -50% 0; width: max-content; max-width: calc(100% + 6rem); text-align: center; font-size: .64rem; color: rgba(230, 212, 190, .85); letter-spacing: .14em; pointer-events: none; }
+.esfera__ayuda .con-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .esfera__ayuda .con-mouse { display: inline; }
+  .esfera__ayuda .con-dedo { display: none; }
+}
 .esfera__marcas { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--arena); stroke-width: 1; }
 .esfera__marcas circle { opacity: .35; }
 .esfera__marcas line { opacity: .55; }
@@ -1537,7 +1583,7 @@ h1, h2, h3 { line-height: 1.04; letter-spacing: -.012em; }
 .esfera__punto:hover { filter: none; }
 .esfera__lectura { position: absolute; left: 50%; top: 50%; width: 40%; transform: translate(-50%, -50%); text-align: center; display: grid; gap: .2rem; justify-items: center; }
 .esfera__lectura .rotulo { font-size: .52rem; color: var(--arena); letter-spacing: .12em; }
-.esfera__lectura b { font-family: var(--f-display); font-weight: 400; font-size: clamp(.85rem, 5.2cqw, 1.05rem); line-height: 1.15; }
+.esfera__lectura b { font-family: var(--f-display); font-weight: 400; font-size: clamp(.85rem, 5.2cqw, 1.05rem); line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .esfera__lectura span:last-child { font-size: .8rem; color: rgba(255, 245, 235, .75); }
 .esfera__lectura.cambia { animation: lectura .55s var(--ease) both; }
 @keyframes lectura { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } }
@@ -1548,7 +1594,7 @@ h1, h2, h3 { line-height: 1.04; letter-spacing: -.012em; }
   .relojes__titulo { font-size: clamp(3.6rem, 5.4vw, 5rem); }
   .relojes__pista { grid-area: pista; margin-inline: 0 calc(var(--gutter) * -1); padding-inline: 2rem 24%; scroll-padding-inline: 2rem; }
   .reloj { flex-basis: min(360px, 62%); scroll-snap-align: start; }
-  .esfera { grid-area: esfera; width: 340px; margin: 0; }
+  .esfera { grid-area: esfera; width: min(320px, calc(100% - 6rem)); margin: 0 auto 1.6rem; }
   .relojes__pie { grid-area: pie; }
 }
 
@@ -1560,6 +1606,7 @@ h1, h2, h3 { line-height: 1.04; letter-spacing: -.012em; }
 .opcion-menu__nuevo { font-size: .62rem; vertical-align: super; color: var(--arena); letter-spacing: .14em; margin-left: .3rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .reloj, .esfera__aguja, .esfera__punto { transition: none; }
+  .reloj, .esfera__aguja, .esfera__punto, .corona::before, .corona svg { transition: none; }
+  .corona.pulsada::before { animation: none; }
   .reloj.activo .reloj__brillo, .reloj__foto:hover .reloj__brillo, .esfera__lectura.cambia { animation: none; }
 }
