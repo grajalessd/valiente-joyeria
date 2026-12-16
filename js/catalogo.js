@@ -139,7 +139,13 @@
   const PUESTA = [19, 35, 39, 45];
   // Versión de foto: al REEMPLAZAR la foto de una pieza, subir su número aquí (si no, el navegador muestra la vieja)
   const FOTO_V = { 100: 2, 3: 2, 4: 2, 27: 2, 28: 2, 31: 2, 35: 2, 38: 2, 40: 2, 43: 2 };
-  const CATALOGO = DATOS.filter((d) => !AGOTADAS.includes(d[0])).map(([n, id, nombre, precio, tipo, momentos, desc]) => {
+  // Referencia y enlace corto de cada pieza: van en el mensaje de WhatsApp para que Valentina sepa cuál es.
+  // valientte.com/p/96 es una página pequeña con la foto de la pieza (WhatsApp la muestra en el chat) que lleva a la ficha.
+  // Las páginas p/NN.html se generan con herramientas/fichas-para-compartir.py: correrlo al agregar piezas.
+  const SITIO = 'https://valientte.com';
+  const ref = (n) => 'VL-' + String(n).padStart(3, '0');
+  const enlace = (n) => `${SITIO}/p/${n}`;
+  const TODAS = DATOS.map(([n, id, nombre, precio, tipo, momentos, desc]) => {
     const esm = ESMERALDAS.includes(n);
     const oro = ORO.includes(n);
     const nn = String(n).padStart(2, '0');
@@ -148,7 +154,7 @@
     const reloj = RELOJES[n];
     const sinPiedra = SIN_PIEDRA.includes(n);
     return {
-      n, id, nombre, precio, tipo,
+      n, id, nombre, precio, tipo, ref: ref(n), enlace: enlace(n), agotada: AGOTADAS.includes(n),
       material: reloj ? 'reloj' : esm ? 'esmeraldas' : oro ? 'oro' : 'plata',
       rotulo: reloj ? reloj[2] + ' · ' + reloj[0] : esm ? ESM : oro ? (sinPiedra ? 'Oro laminado 18k' : 'Oro laminado 18k · Circones') : sinPiedra ? 'Plata 925' : PLATA,
       variante: reloj ? 'Reloj ' + reloj[2] + ' · ' + reloj[0] : esm ? 'Plata 925 · Esmeralda natural' : oro ? 'Oro laminado 18k' : 'Plata 925',
@@ -163,6 +169,7 @@
       puesta: PUESTA.includes(n) ? `img/productos/${nn}-puesta.jpg${v}` : ''
     };
   });
+  const CATALOGO = TODAS.filter((p) => !p.agotada);
 
   // Orden de la vitrina del inicio: lo recién llegado primero, luego una selección variada y el resto
   const PRIMERO = [99, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 78, 85, 84, 77, 83, 74, 75, 76, 48, 46, 60, 53, 47, 63, 58, 66, 73, 28, 14, 2, 30, 35, 4, 20, 36, 39, 12, 34, 29, 42, 45, 27, 44, 11, 41];
@@ -190,7 +197,7 @@
     </article>`;
   }
 
-  window.Catalogo = { CATALOGO, NOMBRE_TIPO, porId, pieza, pesos, desde };
+  window.Catalogo = { CATALOGO, TODAS, NOMBRE_TIPO, porId, porN, pieza, pesos, desde, ref, enlace };
 
   /* ---------- Vitrina del inicio ---------- */
   const pista = document.querySelector('[data-pista][data-grid-productos]');
@@ -398,10 +405,13 @@
   /* ---------- Ficha de producto (producto.html?id=...) ---------- */
   const ficha = document.querySelector('[data-ficha]');
   if (ficha) {
-    const pedida = new URLSearchParams(location.search).get('id');
-    const p = porId(pedida) || porId('anillo-de-esmeralda-con-halo');
+    const params = new URLSearchParams(location.search);
+    // ?ref=96 llega desde la 404 cuando aún no existe la página corta p/96 de una pieza nueva
+    const p = porId(params.get('id')) || porN(Number(params.get('ref'))) || porId('anillo-de-esmeralda-con-halo');
+    // una referencia que ya no está (agotada o retirada) lleva a la colección, no a otra pieza
+    if (params.get('ref') && !porN(Number(params.get('ref')))) location.replace('coleccion.html');
     const esm = p.material === 'esmeraldas';
-    Object.assign(ficha.dataset, { id: p.id, nombre: p.nombre, precio: p.precio, img: p.foto, variante: p.variante, tipo: p.tipo });
+    Object.assign(ficha.dataset, { n: p.n, id: p.id, nombre: p.nombre, precio: p.precio, img: p.foto, variante: p.variante, tipo: p.tipo });
     document.title = `${p.nombre} · ${esm ? 'Plata 925 con esmeralda natural' : p.variante} · Valientte Joyería`;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = `${p.nombre} en ${p.variante.toLowerCase()}. ${p.desc} Pídela por WhatsApp.`;
@@ -417,7 +427,7 @@
     poner('[data-ficha-volver]', `coleccion.html#piezas`, 'href');
     poner('[data-ficha-coleccion]', esm ? 'Colección Esmeraldas' : 'Colección ' + p.variante);
     poner('[data-ficha-piedra]', esm ? 'Esmeralda natural colombiana' : 'Circones');
-    poner('[data-ficha-ref]', 'VL-' + String(p.n).padStart(3, '0'));
+    poner('[data-ficha-ref]', p.ref);
     poner('[data-ficha-foto]', p.foto, 'src');
     poner('[data-ficha-foto]', `${p.foto} 800w, ${p.foto2x} 1600w`, 'srcset');
     poner('[data-ficha-foto]', '(min-width: 900px) 600px, 100vw', 'sizes');

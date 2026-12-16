@@ -518,10 +518,16 @@ const Carrito = (() => {
   const unidades = () => items.reduce((s, i) => s + i.cant, 0);
 
   function mensajePedido() {
-    // UNA línea por pieza: nombre · material · precio (si son varias del mismo, "2 × ")
-    const lineas = items.map((i) => `• ${i.cant > 1 ? `${i.cant} × ` : ''}${i.nombre} · ${i.variante} · ${pesos(i.precio * i.cant)}`);
+    // Por pieza: nombre · material · precio (si son varias del mismo, "2 × ") y debajo su referencia y enlace,
+    // para que Valentina vea cuál es sin buscarla (WhatsApp muestra la foto del primer enlace en el chat).
+    const cat = window.Catalogo;
+    const piezas = items.map((i) => {
+      const p = cat && cat.porId(i.id);
+      const linea = `• ${i.cant > 1 ? `${i.cant} × ` : ''}${i.nombre} · ${i.variante} · ${pesos(i.precio * i.cant)}`;
+      return p ? `${linea}\n   Ref. ${p.ref} · ${p.enlace}` : linea;
+    });
     const total = items.length > 1 || (items[0] && items[0].cant > 1) ? `\n\nTotal: ${totalTexto()}` : '';
-    return `Hola Valientte, quiero hacer este pedido:\n\n${lineas.join('\n')}${total}\n\n¿Me confirman disponibilidad, entrega y pago?`;
+    return `Hola Valientte, quiero hacer este pedido:\n\n${piezas.join('\n\n')}${total}\n\n¿Me confirman disponibilidad, entrega y pago?`;
   }
 
   function render() {

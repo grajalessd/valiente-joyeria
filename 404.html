@@ -10,6 +10,9 @@
   <script>
     (function () {
       var raiz = location.pathname.indexOf('/valiente-joyeria/') === 0 ? '/valiente-joyeria/' : '/';
+      // valientte.com/p/96 de una pieza que aún no tiene su página corta: se lleva a su ficha por número
+      var corta = location.pathname.match(/\/p\/(\d+)/);
+      if (corta) location.replace(raiz + 'producto.html?ref=' + corta[1]);
       document.write('<base href="' + raiz + '">');
     })();
   </script>

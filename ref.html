@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Página PRIVADA de Valentina: no se enlaza desde ninguna parte, no va en el sitemap ni en Google.
+       Sirve para saber qué pieza es una referencia (VL-096) o un pedido completo que llegó por WhatsApp. -->
+  <title>Referencias · Valientte</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#E6D4BE">
+  <meta name="apple-mobile-web-app-title" content="Referencias">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --crema:#FFF5EB; --arena:#E6D4BE; --perla:#DADBD5; --caramelo:#946038; --caramelo-hondo:#7A4D2B; --negro:#030303; --gris:#5E4C3E;
+            --ease:cubic-bezier(.22,.61,.36,1); }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    html { -webkit-text-size-adjust:100%; }
+    body { margin:0; background:var(--crema); color:var(--negro); font:400 17px/1.45 "Playfair Display",Georgia,serif; animation:entrar .6s var(--ease) both; }
+    @keyframes entrar { from { opacity:0; } }
+    .rotulo { font-family:Montserrat,system-ui,sans-serif; font-weight:600; font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
+    .cabeza { background:var(--arena); padding:max(20px, env(safe-area-inset-top)) 20px 28px; }
+    .cabeza__in, main { max-width:760px; margin:0 auto; }
+    .cabeza__logo { display:block; width:118px; height:auto; margin-bottom:22px; }
+    h1 { font-weight:500; font-size:clamp(30px, 8vw, 44px); line-height:1.05; margin:0 0 8px; }
+    .cabeza p { margin:0 0 20px; color:var(--gris); max-width:34em; }
+    .buscador { position:relative; }
+    .buscador label { display:block; margin-bottom:8px; color:var(--caramelo-hondo); }
+    textarea { width:100%; min-height:58px; max-height:30vh; resize:vertical; padding:14px 16px; border:1.5px solid var(--negro); border-radius:0; background:var(--crema);
+               font:inherit; font-size:18px; color:var(--negro); transition:border-color .2s var(--ease), box-shadow .2s var(--ease); }
+    textarea::placeholder { color:#8a7766; }
+    textarea:focus { outline:none; border-color:var(--caramelo); box-shadow:0 0 0 3px rgba(148,96,56,.22); }
+    .acciones { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
+    button, .boton { -webkit-tap-highlight-color:transparent; cursor:pointer; min-height:46px; padding:0 18px; border:1.5px solid var(--negro); background:var(--negro); color:var(--crema);
+                     font-family:Montserrat,system-ui,sans-serif; font-weight:600; font-size:12px; letter-spacing:.12em; text-transform:uppercase; text-decoration:none;
+                     display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:background .2s var(--ease), color .2s var(--ease), transform .15s var(--ease); }
+    button:active, .boton:active { transform:scale(.97); }
+    .claro { background:transparent; color:var(--negro); }
+    @media (hover:hover) { button:hover, .boton:hover { background:var(--caramelo-hondo); border-color:var(--caramelo-hondo); color:var(--crema); } }
+    button:focus-visible, .boton:focus-visible, a:focus-visible { outline:2px solid var(--caramelo); outline-offset:3px; }
+    main { padding:26px 20px 64px; max-width:800px; }
+    .estado { margin:0 0 18px; color:var(--gris); min-height:1.45em; }
+    .estado b { color:var(--negro); font-weight:600; }
+    .lista { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+    .pieza { display:grid; grid-template-columns:112px 1fr; gap:16px; padding:12px; background:#fff; border:1px solid var(--perla); animation:aparecer .45s var(--ease) both; animation-delay:calc(var(--i, 0) * 40ms); }
+    @keyframes aparecer { from { opacity:0; transform:translateY(8px); } }
+    .pieza__foto { display:block; aspect-ratio:4/5; background:var(--arena); overflow:hidden; }
+    .pieza__foto img { width:100%; height:100%; object-fit:cover; display:block; }
+    .pieza__info { min-width:0; display:flex; flex-direction:column; gap:4px; }
+    .pieza__ref { color:var(--caramelo-hondo); }
+    .pieza h2 { font-size:20px; font-weight:600; line-height:1.15; margin:2px 0 0; overflow-wrap:anywhere; }
+    .pieza__mat { color:var(--gris); font-size:15px; }
+    .pieza__precio { font-size:19px; }
+    .pieza__sello { align-self:flex-start; padding:3px 8px; background:#b33a2b; color:#fff; letter-spacing:.1em; }
+    .pieza__sello--ok { background:#2f6b45; }
+    .pieza__botones { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; padding-top:8px; }
+    .pieza__botones .boton, .pieza__botones button { min-height:40px; padding:0 12px; font-size:11px; }
+    .no-esta { padding:14px 16px; border:1px dashed var(--caramelo); color:var(--caramelo-hondo); background:transparent; grid-template-columns:1fr; }
+    /* Todas las piezas (cuando no hay búsqueda): cuadrícula compacta para ubicarlas por foto */
+    .todas { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:10px; }
+    .todas a { display:block; text-decoration:none; color:var(--negro); animation:aparecer .4s var(--ease) both; }
+    .todas img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; display:block; background:var(--arena); }
+    .todas span { display:block; padding-top:5px; }
+    .todas small { display:block; font-size:13px; line-height:1.2; color:var(--gris); overflow-wrap:anywhere; }
+    .aviso { position:fixed; left:50%; bottom:max(20px, env(safe-area-inset-bottom)); transform:translate(-50%, 20px); opacity:0; pointer-events:none;
+             background:var(--negro); color:var(--crema); padding:12px 18px; font-size:15px; transition:opacity .25s var(--ease), transform .25s var(--ease); max-width:calc(100% - 40px); text-align:center; }
+    .aviso.visible { opacity:1; transform:translate(-50%, 0); }
+    @media (min-width:700px) { .pieza { grid-template-columns:150px 1fr; padding:14px; } .cabeza { padding-top:32px; } }
+    @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="cabeza">
+    <div class="cabeza__in">
+      <img class="cabeza__logo" src="img/logo.svg" alt="Valientte Joyería" width="298" height="203">
+      <h1>Referencias</h1>
+      <p>Escribe el número de una pieza o pega aquí el pedido que te llegó por WhatsApp: verás la foto de cada joya.</p>
+      <div class="buscador">
+        <label class="rotulo" for="buscar">Referencia, nombre o pedido</label>
+        <textarea id="buscar" rows="1" placeholder="Ej.: 96 · VL-096 · Topos halo" autocomplete="off" autocapitalize="off" spellcheck="false" data-buscar></textarea>
+      </div>
+      <div class="acciones">
+        <button type="button" data-pegar>Pegar pedido</button>
+        <button type="button" class="claro" data-borrar hidden>Borrar</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="estado" aria-live="polite" data-estado></p>
+    <div data-resultados></div>
+  </main>
+  <div class="aviso" role="status" data-aviso></div>
+<script src="js/catalogo.js" defer></script>
+<script src="js/ref.js" defer></script>
+</body>
+</html>

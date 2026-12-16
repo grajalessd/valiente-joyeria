@@ -77,16 +77,21 @@
     salidaCantidad.textContent = cantidad;
     pedirWhatsApp.href = urlWhatsApp(
       // UNA sola línea por pieza (antes eran 3 viñetas y parecían 3 productos) + enlace para que sepan cuál es
-      `Hola Valientte, me enamoré de ${ficha.dataset.tipo === 'relojes' ? 'este reloj' : 'esta joya'}:\n\n• ${cantidad > 1 ? `${cantidad} × ` : ''}${ficha.dataset.nombre}${ficha.dataset.tipo === 'relojes' ? ` · Para ${ficha.dataset.variante.split('· ')[1]}` : ` · ${ficha.dataset.variante}`}${s.talla ? ` · Talla ${s.talla}` : ''} · ${pesos(s.precio * cantidad)}\n\n¿Está disponible?${/^https?:/.test(location.href) ? `\n${location.href.split('#')[0]}` : ''}`
+      `Hola Valientte, me enamoré de ${ficha.dataset.tipo === 'relojes' ? 'este reloj' : 'esta joya'}:\n\n• ${cantidad > 1 ? `${cantidad} × ` : ''}${ficha.dataset.nombre}${ficha.dataset.tipo === 'relojes' ? ` · Para ${ficha.dataset.variante.split('· ')[1]}` : ` · ${ficha.dataset.variante}`}${s.talla ? ` · Talla ${s.talla}` : ''} · ${pesos(s.precio * cantidad)}${senas}\n\n¿Está disponible?`
     );
   }
+
+  // Referencia y enlace corto de la pieza (WhatsApp muestra su foto en el chat): así Valentina sabe cuál es
+  const cat = window.Catalogo;
+  const pz = cat && cat.porN(Number(ficha.dataset.n));
+  const senas = pz ? `\n   Ref. ${pz.ref} · ${pz.enlace}` : '';
 
   // atajos del asistente con el nombre de la pieza
   const nombre = ficha.dataset.nombre;
   $$('[data-wa-pieza]').forEach((a) => {
     a.href = urlWhatsApp(a.dataset.waPieza === 'regalo'
-      ? `Hola Valientte, quiero ver ${nombre} en persona, ¿me mandan más fotos o un video?`
-      : `Hola Valientte, ¿${nombre} está disponible?`);
+      ? `Hola Valientte, quiero ver ${nombre} en persona, ¿me mandan más fotos o un video?${senas.replace('\n   ', '\n\n')}`
+      : `Hola Valientte, ¿${nombre} está disponible?${senas.replace('\n   ', '\n\n')}`);
   });
 
   form.addEventListener('change', actualizar);
