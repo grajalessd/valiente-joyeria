@@ -11,3 +11,8 @@ img/originales/
 # Material de la clienta y archivos del Mac
 modificaciones/
 .DS_Store
+
+# Panel: datos de prueba del computador
+.wrangler/
+.dev.vars
+node_modules/

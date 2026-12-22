@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi vitrina · Valientte</title>
+  <meta name="description" content="Panel privado de Valientte Joyería.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#E6D4BE">
+  <meta name="apple-mobile-web-app-title" content="Mi vitrina">
+  <link rel="manifest" href="/admin/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/panel.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabeza">
+  <div class="cabeza__in">
+    <img class="cabeza__logo" src="/img/logo.svg" width="298" height="203" alt="Valientte Joyería">
+    <nav class="barra" aria-label="Secciones del panel">
+      <a href="#piezas" data-nav="piezas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9zM3 9h18M9 9l3 12 3-12-3-6z"/></svg>Piezas</a>
+      <a href="#ordenar" data-nav="ordenar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 11h7v9h-7zM16.500 4v4M14.500 6l2-2 2 2M7.500 20v-4M5.500 18l2 2 2-2"/></svg>Ordenar</a>
+      <a href="#cambios" data-nav="cambios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4h4M12 8v4.500l3 1.800"/></svg>Cambios</a>
+      <a class="barra__nueva" href="#nueva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva pieza</a>
+    </nav>
+    <div class="cabeza__salidas">
+      <a href="/" target="_blank" rel="noopener">Ver la página</a>
+      <a href="/cdn-cgi/access/logout" data-salir>Salir</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <section class="vista" data-vista="piezas" aria-labelledby="t-piezas">
+    <h1 id="t-piezas" class="frase" data-frase>Abriendo tu vitrina…</h1>
+    <div class="buscador">
+      <label class="sr" for="buscar">Buscar una pieza</label>
+      <input id="buscar" type="search" autocomplete="off" placeholder="Nombre, referencia o pedido">
+    </div>
+    <div class="cajones" role="group" aria-label="Tipo de pieza" data-cajones></div>
+    <ul class="bandeja" data-bandeja></ul>
+    <p class="vacio" data-vacio hidden></p>
+  </section>
+
+  <section class="vista" data-vista="ordenar" aria-labelledby="t-ordenar" hidden>
+    <h1 id="t-ordenar" class="frase">Lo primero que se ve, es lo primero que enamora.</h1>
+    <div class="orden__guia">
+      <p data-guia aria-live="polite">Toca una pieza para levantarla.</p>
+      <div class="orden__botones">
+        <button type="button" class="boton boton--claro" data-al-frente hidden>Ponerla de primera</button>
+        <button type="button" class="boton" data-guardar-orden hidden>Guardar el orden</button>
+      </div>
+    </div>
+    <div class="cajones" role="group" aria-label="Qué ordenar" data-grupos>
+      <button type="button" class="cajon" data-grupo="joyas" aria-pressed="true">La vitrina</button>
+      <button type="button" class="cajon" data-grupo="relojes" aria-pressed="false">Los relojes</button>
+    </div>
+    <ol class="orden" data-orden></ol>
+  </section>
+
+  <section class="vista" data-vista="cambios" aria-labelledby="t-cambios" hidden>
+    <h1 id="t-cambios" class="frase">Todo lo que has cambiado se puede devolver.</h1>
+    <ol class="cambios" data-cambios></ol>
+  </section>
+</main>
+
+<!-- La pieza: a la izquierda (o arriba) se ve como quedará en la tienda; al lado se llena -->
+<dialog class="taller" data-taller aria-labelledby="t-taller">
+  <form class="taller__in" data-form novalidate>
+    <div class="taller__cabeza">
+      <button type="button" class="volver" data-cerrar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver</button>
+      <h2 id="t-taller" data-titulo-taller>Nueva pieza</h2>
+    </div>
+
+    <div class="taller__cuerpo">
+      <div class="muestra">
+        <button type="button" class="muestra__foto" data-elegir="foto">
+          <img data-ver-foto alt="" hidden>
+          <span class="muestra__invita" data-invita><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><b>Pon la foto</b><span>Tómala ahora o escógela de tu galería</span></span>
+          <span class="muestra__cambiar" data-cambiar hidden>Cambiar foto</span>
+        </button>
+        <div class="etiqueta etiqueta--muestra" aria-hidden="true">
+          <span class="etiqueta__cara"><span class="rotulo" data-m-rotulo></span><b data-m-nombre></b><span class="etiqueta__precio" data-m-precio></span></span>
+        </div>
+        <p class="error" data-error="foto" role="alert"></p>
+      </div>
+
+      <div class="campos">
+        <fieldset class="campo">
+          <legend>¿Qué es?</legend>
+          <div class="opciones" data-tipos></div>
+          <p class="error" data-error="tipo" role="alert"></p>
+        </fieldset>
+
+        <fieldset class="campo" data-solo="joya">
+          <legend>¿De qué está hecha?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="material" value="plata"><span>Plata 925</span></label>
+            <label><input type="radio" name="material" value="esmeraldas"><span>Plata con esmeralda</span></label>
+            <label><input type="radio" name="material" value="oro"><span>Oro laminado 18k</span></label>
+          </div>
+          <label class="llave" data-llave-piedra><input type="checkbox" name="piedra"><span class="llave__pista"></span><span>Lleva circones</span></label>
+          <p class="error" data-error="material" role="alert"></p>
+        </fieldset>
+
+        <div data-solo="reloj" hidden>
+          <fieldset class="campo">
+            <legend>¿Para quién es?</legend>
+            <div class="opciones">
+              <label><input type="radio" name="para" value="Mujer"><span>Mujer</span></label>
+              <label><input type="radio" name="para" value="Hombre"><span>Hombre</span></label>
+              <label><input type="radio" name="para" value="Unisex"><span>Unisex</span></label>
+            </div>
+            <p class="error" data-error="para" role="alert"></p>
+          </fieldset>
+          <div class="campo campo--doble">
+            <div><label for="marca">Marca</label><input id="marca" name="marca" maxlength="24" autocomplete="off" placeholder="Casio"><p class="error" data-error="marca" role="alert"></p></div>
+            <div><label for="garantia">Garantía <small>si tiene</small></label><input id="garantia" name="garantia" maxlength="40" autocomplete="off" placeholder="1 año"></div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" maxlength="48" autocomplete="off" autocapitalize="sentences" placeholder="Topos Halo cuadrado">
+          <p class="error" data-error="nombre" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="precio">Precio</label>
+          <div class="precio"><span aria-hidden="true">$</span><input id="precio" name="precio" inputmode="numeric" autocomplete="off" placeholder="84.000" maxlength="10"></div>
+          <button type="button" class="sugerencia" data-sugerencia hidden></button>
+          <p class="error" data-error="precio" role="alert"></p>
+        </div>
+
+        <div class="campo">
+          <label for="desc">Descripción <small>si quieres</small></label>
+          <textarea id="desc" name="desc" rows="3" maxlength="240" placeholder="Circón redondo con halo cuadrado de circones."></textarea>
+          <p class="ayuda">Si la dejas vacía, la página escribe el material por ti.</p>
+        </div>
+
+        <div class="campo">
+          <span class="titulo-campo">Foto puesta <small>si quieres</small></span>
+          <div class="puesta">
+            <button type="button" class="puesta__foto" data-elegir="puesta"><img data-ver-puesta alt="" hidden><span data-invita-puesta>Añadir foto</span></button>
+            <div><p class="ayuda">Cómo se ve en la mano o en el cuello. Aparece como segunda foto.</p><button type="button" class="enlace" data-quitar-puesta hidden>Quitar esta foto</button></div>
+          </div>
+        </div>
+
+        <label class="llave" data-llave-nueva><input type="checkbox" name="nueva"><span class="llave__pista"></span><span>Mostrar el sello “Recién llegado”</span></label>
+
+        <div class="mas" data-mas hidden>
+          <button type="button" class="enlace" data-copiar>Copiar enlace para WhatsApp</button>
+          <button type="button" class="enlace" data-estado></button>
+          <button type="button" class="enlace enlace--quitar" data-quitar>Quitar de la joyería</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="taller__pie">
+      <p class="error" data-error="general" role="alert"></p>
+      <button class="boton boton--grande" data-guardar>Poner en la vitrina</button>
+    </div>
+  </form>
+
+  <div class="sellado" data-sellado hidden>
+    <div class="sellado__pieza"><img data-s-foto alt=""><span class="sello"><img src="/img/logo.svg" width="298" height="203" alt=""></span></div>
+    <h2 tabindex="-1" data-s-titulo></h2>
+    <p data-s-texto></p>
+    <div class="sellado__botones">
+      <button type="button" class="boton" data-s-otra>Agregar otra</button>
+      <button type="button" class="boton boton--claro" data-s-copiar>Copiar enlace para WhatsApp</button>
+      <a class="enlace" href="/coleccion" data-s-ver target="_blank" rel="noopener">Verla en la página</a>
+      <a class="enlace" href="#piezas">Volver a mis piezas</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="encuadre" data-encuadre aria-labelledby="t-encuadre">
+  <h2 id="t-encuadre">Encuadra la foto</h2>
+  <p>Muévela con el dedo y acércala hasta que la pieza se vea bien.</p>
+  <div class="encuadre__marco" data-marco><img data-recorte alt=""></div>
+  <p class="encuadre__aviso" data-pequena hidden>Esta foto es pequeña y puede verse borrosa. Si puedes, toma otra más de cerca.</p>
+  <label class="encuadre__zoom"><span>Acercar</span><input type="range" min="0" max="100" value="0" data-zoom></label>
+  <div class="encuadre__botones"><button type="button" class="boton boton--claro" data-cancelar-foto>Escoger otra</button><button type="button" class="boton" data-usar-foto>Usar esta foto</button></div>
+</dialog>
+
+<dialog class="pregunta" data-pregunta aria-labelledby="t-pregunta">
+  <h2 id="t-pregunta" data-p-titulo></h2><p data-p-texto></p>
+  <div class="pregunta__botones"><button type="button" class="boton" data-p-si></button><button type="button" class="boton boton--claro" data-p-no></button></div>
+</dialog>
+
+<input type="file" accept="image/*" data-archivo hidden aria-label="Foto de la pieza">
+<div class="aviso" data-aviso role="status" popover="manual"><span data-aviso-texto></span><button type="button" data-aviso-boton hidden>Deshacer</button></div>
+<noscript><p class="vacio">Activa JavaScript para usar el panel.</p></noscript>
+<script src="/admin/panel.js" type="module"></script>
+</body>
+</html>

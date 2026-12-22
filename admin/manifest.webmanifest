@@ -1,0 +1,2 @@
+{ "name": "Mi vitrina · Valientte", "short_name": "Mi vitrina", "start_url": "/admin/", "scope": "/admin/", "display": "standalone", "background_color": "#E6D4BE", "theme_color": "#E6D4BE", "lang": "es-CO",
+  "icons": [{ "src": "/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }, { "src": "/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }

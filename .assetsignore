@@ -15,3 +15,7 @@ img/LEEME.md
 .DS_Store
 node_modules
 herramientas
+.wrangler
+.dev.vars
+servidor
+pruebas
