@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entrar · Valientte</title>
+  <meta name="description" content="Panel privado de Valientte Joyería.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#E6D4BE">
+  <meta name="apple-mobile-web-app-title" content="Mi vitrina">
+  <link rel="manifest" href="/admin/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/panel.css">
+</head>
+<body class="puerta">
+<main class="puerta__in">
+  <img class="puerta__logo" src="/img/logo.svg" width="298" height="203" alt="Valientte Joyería">
+  <h1 data-titulo>Tu vitrina te espera</h1>
+  <p class="puerta__texto" data-texto hidden></p>
+  <form data-form novalidate>
+    <div class="campo"><label for="usuario">Usuario</label><input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20"></div>
+    <div class="campo"><label for="clave">Contraseña</label>
+      <div class="puerta__clave"><input id="clave" name="clave" type="password" autocomplete="current-password" maxlength="100" aria-describedby="error"><button type="button" data-ver aria-pressed="false" aria-label="Ver la contraseña">Ver</button></div></div>
+    <p class="error" id="error" data-error role="alert"></p>
+    <button class="boton boton--grande" data-boton>Entrar</button>
+  </form>
+  <p class="puerta__ayuda" data-ayuda>¿La olvidaste? Pídele a PULSOLAB un enlace para crear otra.</p>
+</main>
+<noscript><p class="vacio">Activa JavaScript para entrar.</p></noscript>
+<script src="/admin/entrar.js" type="module"></script>
+</body>
+</html>

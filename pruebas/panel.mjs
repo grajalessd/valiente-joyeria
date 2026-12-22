@@ -1,6 +1,6 @@
-// node pruebas/panel.mjs <foto 4:5.jpg> <foto cuadrada.jpg> — prueba el panel local (http://localhost:5510). Deja todo como estaba, salvo piezas de prueba en la papelera.
+// SESION=<cookie que imprime acceso.mjs> node pruebas/panel.mjs <foto 4:5.jpg> <foto cuadrada.jpg> — prueba el panel local (http://localhost:5510). Deja todo como estaba, salvo piezas de prueba en la papelera.
 import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
-const U = 'http://localhost:5510', H = { Origin: U, 'X-Panel': 'valientte' }, ok = readFileSync(process.argv[2]), cuad = readFileSync(process.argv[3]);
+const U = 'http://localhost:5510', H = { Origin: U, 'X-Panel': 'valientte', Cookie: process.env.SESION }, ok = readFileSync(process.argv[2]), cuad = readFileSync(process.argv[3]);
 const pide = async (m, r, body, h = H) => { const x = await fetch(U + '/api/admin/' + r, { method: m, headers: { ...h, ...(typeof body === 'string' ? { 'Content-Type': 'application/json' } : {}) }, body }); return [x.status, await x.json()]; };
 const forma = (d, foto = ok) => { const f = new FormData(); f.set('datos', JSON.stringify(d)); if (foto) { f.set('foto', new File([foto], 'a.jpg')); f.set('foto2x', new File([foto], 'b.jpg')); } return f; };
 const P = { nombre: 'Prueba <b>"uno"</b> & más', precio: 84000, tipo: 'aretes', material: 'plata', piedra: true, desc: '<script>x</script>', nueva: true };
@@ -9,7 +9,7 @@ const tienda = async () => { const w = {}; new Function('window', await (await f
 const di = (t) => console.log('bien ·', t);
 let [s, e0] = await pide('GET', 'estado'); assert.equal(s, 200); const antes = JSON.stringify(await tienda());
 assert.equal((await pide('POST', 'piezas', forma(nueva()), { ...H, Origin: 'https://malo.com' }))[0], 403);
-assert.equal((await pide('POST', 'piezas', forma(nueva()), { Origin: U }))[0], 403); di('rechaza cambios desde otra página');
+assert.equal((await pide('POST', 'piezas', forma(nueva()), { Origin: U, Cookie: process.env.SESION }))[0], 403); di('rechaza cambios desde otra página');
 for (const [t, x] of Object.entries({ 'precio 84': { precio: 84 }, 'precio negativo': { precio: -5000 }, 'precio decimal': { precio: 8400.5 }, 'precio enorme': { precio: 1e12 }, 'tipo inventado': { tipo: 'autos' }, 'material inventado': { material: 'x' }, 'sin nombre': { nombre: ' ' }, 'nombre larguísimo': { nombre: 'a'.repeat(90) }, 'reloj sin para': { tipo: 'relojes' } })) { const [c, r] = await pide('POST', 'piezas', forma(nueva(x))); assert.equal(c, 400, t); assert.ok(r.error); } di('rechaza datos malos');
 for (const f of [null, cuad, Buffer.from('<script>alert(1)</script>'), ok.subarray(0, 5000), Buffer.concat([ok, Buffer.alloc(3e6)])]) assert.equal((await pide('POST', 'piezas', forma(nueva(), f)))[0], 400); di('rechaza fotos falsas, cortadas, cuadradas o pesadas');
 const d = nueva(); let [c1, r1] = await pide('POST', 'piezas', forma(d)); assert.equal(c1, 201); const n = r1.n;

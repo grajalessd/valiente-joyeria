@@ -1,32 +1,21 @@
-// node pruebas/acceso.mjs — comprueba que solo entra un pase válido de Cloudflare Access (llaves de prueba)
-import { quienEntra } from '../servidor/acceso.js';
-import assert from 'node:assert/strict';
-const alg = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]) };
-const buena = await crypto.subtle.generateKey(alg, true, ['sign', 'verify']), ajena = await crypto.subtle.generateKey(alg, true, ['sign', 'verify']);
-const jwk = { ...(await crypto.subtle.exportKey('jwk', buena.publicKey)), kid: 'k1' };
-globalThis.fetch = async (u) => { assert.equal(u, 'https://equipo.cloudflareaccess.com/cdn-cgi/access/certs'); return Response.json({ keys: [jwk] }); };
-const b64 = (x) => Buffer.from(x).toString('base64url'), ahora = Math.floor(Date.now() / 1000);
-async function pase(cambios = {}, { llave = buena, cabeza = {} } = {}) {
-  const c = b64(JSON.stringify({ alg: 'RS256', kid: 'k1', ...cabeza })), p = b64(JSON.stringify({ iss: 'https://equipo.cloudflareaccess.com', aud: ['panel'], exp: ahora + 600, email: 'Duena@Ejemplo.com', ...cambios }));
-  return `${c}.${p}.${b64(await crypto.subtle.sign(alg.name, llave.privateKey, Buffer.from(`${c}.${p}`)))}`;
-}
-const env = { ACCESS_EQUIPO: 'equipo.cloudflareaccess.com', ACCESS_AUD: 'panel', CORREOS_PANEL: 'duena@ejemplo.com' };
-const entrar = (t, e = env, host = 'valientte.com') => quienEntra(new Request(`https://${host}/admin`, { headers: t ? { 'Cf-Access-Jwt-Assertion': t } : {} }), e);
-const t = await pase(), [c, , f] = t.split('.');
-const casos = [
-  ['pase válido', await entrar(t), 'duena@ejemplo.com'],
-  ['sin pase', await entrar(), null],
-  ['basura', await entrar('a.b.c'), null],
-  ['firmado por otro', await entrar(await pase({}, { llave: ajena })), null],
-  ['vencido', await entrar(await pase({ exp: ahora - 1 })), null],
-  ['de otra aplicación', await entrar(await pase({ aud: ['otra'] })), null],
-  ['de otro equipo', await entrar(await pase({ iss: 'https://malo.cloudflareaccess.com' })), null],
-  ['correo no autorizado', await entrar(await pase({ email: 'otra@ejemplo.com' })), null],
-  ['sin correo', await entrar(await pase({ email: undefined })), null],
-  ['contenido alterado', await entrar(`${c}.${b64(JSON.stringify({ iss: 'https://equipo.cloudflareaccess.com', aud: ['panel'], exp: ahora + 999, email: 'duena@ejemplo.com' }))}.${f}`), null],
-  ['alg none', await entrar(await pase({}, { cabeza: { alg: 'none' } })), null],
-  ['llave desconocida', await entrar(await pase({}, { cabeza: { kid: 'x' } })), null],
-  ['sin configurar', await entrar(t, {}), null],
-  ['modo local fuera del computador', await entrar(null, { MODO_LOCAL: 'si' }), null]
-];
-for (const [n, r, e] of casos) { assert.equal(r, e, n); console.log('bien ·', n); }
+// Prueba la entrada del panel local. Uso: node pruebas/acceso.mjs "<enlace de clave-panel.mjs prueba --local>"  (imprime al final una sesión para panel.mjs)
+import assert from 'node:assert/strict'; import { randomBytes, webcrypto as c } from 'node:crypto';
+const U = 'http://localhost:5510', [, usuario, enlace] = process.argv[2].match(/#crear-([a-z0-9]+)-([a-f0-9]{64})/), di = (t) => console.error('bien ·', t);
+const ip = () => `203.0.${randomBytes(1)[0]}.${randomBytes(1)[0]}`;
+const pide = async (r, d, h = {}, m = 'POST') => { const x = await fetch(U + '/api/admin/' + r, { method: m, headers: { Origin: U, 'X-Panel': 'valientte', 'Content-Type': 'application/json', 'CF-Connecting-IP': ip(), ...h }, body: m === 'GET' ? undefined : JSON.stringify(d) }); return { s: x.status, d: await x.json(), g: x.headers.get('set-cookie') || '' }; };
+const llave = async (u, p) => { const e = new TextEncoder(), k = await c.subtle.importKey('raw', e.encode(p), 'PBKDF2', false, ['deriveBits']); return Buffer.from(await c.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: e.encode('valientte.com/admin:' + u), iterations: 600000 }, k, 256)).toString('hex'); };
+const clave = randomBytes(9).toString('base64'), buena = await llave(usuario, clave), mala = await llave(usuario, 'otra');
+const estado = (g) => pide('estado', null, g ? { Cookie: g.split(';')[0] } : {}, 'GET');
+for (const g of ['', '__Host-valientte=' + 'a'.repeat(64), "__Host-valientte=' OR 1=1 --"]) assert.equal((await estado(g)).s, 401); di('sin sesión o con sesión inventada no hay datos');
+for (const [r, m] of [['piezas', 'POST'], ['piezas/1', 'PUT'], ['piezas/1/estado', 'POST'], ['orden', 'POST'], ['historial/1/deshacer', 'POST']]) assert.equal((await pide(r, {}, {}, m)).s, 401, r); di('ningún cambio sin sesión');
+const h = await (await fetch(U + '/admin/')).text(); assert.ok(h.includes('data-boton') && !h.includes('data-bandeja')); di('sin sesión solo se ve la entrada');
+assert.equal((await pide('activar', { usuario, llave: buena, enlace: 'b'.repeat(64) })).s, 403); assert.equal((await pide('activar', { usuario: 'otra', llave: buena, enlace })).s, 403); di('enlace inventado o de otra persona no sirve');
+const a = await pide('activar', { usuario, llave: buena, enlace }); assert.equal(a.s, 200, JSON.stringify(a.d)); for (const x of ['HttpOnly', 'Secure', 'SameSite=Lax', '__Host-']) assert.ok(a.g.includes(x)); assert.equal((await estado(a.g)).s, 200); di('crear contraseña entra, con cookie protegida');
+assert.equal((await pide('activar', { usuario, llave: mala, enlace })).s, 403); di('el enlace sirve una sola vez');
+const m1 = await pide('entrar', { usuario, llave: mala }), m2 = await pide('entrar', { usuario: 'noexiste', llave: mala }); assert.equal(m1.s, 403); assert.deepEqual(m1.d, m2.d); di('misma respuesta si falla la clave o no existe el usuario');
+for (const x of [{}, { usuario: { a: 1 }, llave: [] }, { usuario: "x' OR '1'='1", llave: buena }, { usuario, llave: clave }, { usuario, llave: null }]) assert.equal((await pide('entrar', x)).s, 403); di('rechaza datos raros');
+assert.equal((await pide('entrar', { usuario, llave: buena }, { Origin: 'https://malo.com' })).s, 403); assert.equal((await pide('entrar', { usuario, llave: 'a'.repeat(5000) })).s, 413); di('no se puede entrar desde otra página');
+const b = await pide('entrar', { usuario: usuario.toUpperCase() + ' ', llave: buena }); assert.equal(b.s, 200); await pide('salir', {}, { Cookie: b.g.split(';')[0] }); assert.equal((await estado(b.g)).s, 401); assert.equal((await estado(a.g)).s, 200); di('salir cierra solo esa sesión');
+const fija = { 'CF-Connecting-IP': ip() }, r = await Promise.all(Array.from({ length: 20 }, () => pide('entrar', { usuario: 'ataque', llave: mala }, fija))); assert.equal(r.filter((x) => x.s === 403).length, 8); assert.equal(r.filter((x) => x.s === 429).length, 12); assert.equal((await pide('entrar', { usuario, llave: buena }, fija)).s, 429); di('20 intentos a la vez: frena desde el noveno');
+let fr = 0; for (let i = 0; i < 65; i++) if ((await pide('entrar', { usuario: 'ataque', llave: mala })).s === 429) fr++; assert.ok(fr >= 5); di('cambiando de conexión también se frena');
+console.log(a.g.split(';')[0]);

@@ -6,7 +6,7 @@
      /fotos/...     fotos subidas desde el panel
      /admin         el panel · /api/admin/... sus datos (solo con sesión, ver acceso.js)
    ========================================================= */
-import { quienEntra } from './acceso.js';
+import { quienEntra, entrar, activar, salir } from './acceso.js';
 import { Aviso, revisarPieza, revisarFoto, enlaceDe } from './reglas.js';
 
 const SEGURIDAD = {
@@ -23,7 +23,7 @@ const PRIVADO = {
   'X-Robots-Tag': 'noindex, nofollow',
   'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 };
-const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...PRIVADO, 'Content-Type': 'application/json; charset=utf-8' } });
+const json = (d, status = 200, mas = {}) => new Response(JSON.stringify(d), { status, headers: { ...PRIVADO, 'Content-Type': 'application/json; charset=utf-8', ...mas } });
 
 export default {
   async fetch(req, env) {
@@ -98,10 +98,9 @@ async function corta(req, env, ruta) {
 
 /* ---------- El panel ---------- */
 async function panel(req, env) {
-  if (!(await quienEntra(req, env))) {
-    return new Response('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Acceso privado</title><h1>Acceso privado</h1><p>Esta página es solo para el equipo de Valientte.</p><p><a href="/">Ir a la joyería</a></p></html>',
-      { status: 403, headers: { ...PRIVADO, 'Content-Type': 'text/html; charset=utf-8' } });
-  }
+  const url = new URL(req.url);
+  // sin sesión, la misma dirección muestra la entrada. Los demás archivos de /admin son solo diseño: no traen ningún dato.
+  if (/^\/admin\/?$/.test(url.pathname) && !(await quienEntra(req, env))) req = new Request(new URL('/admin/entrar', url), { headers: { Accept: 'text/html' } });
   const r = await env.ASSETS.fetch(req);
   const h = new Headers(r.headers);
   for (const [k, v] of Object.entries(PRIVADO)) h.set(k, v);
@@ -110,8 +109,6 @@ async function panel(req, env) {
 
 async function api(req, env, url) {
   if (!url.pathname.startsWith('/api/admin/')) return json({ error: 'No existe.' }, 404);
-  const quien = await quienEntra(req, env);
-  if (!quien) return json({ error: 'Tu sesión terminó. Vuelve a entrar.' }, 401);
   if (req.method !== 'GET') {
     // solo se aceptan cambios hechos desde el propio panel, no desde otra página
     if (req.headers.get('Origin') !== url.origin || req.headers.get('X-Panel') !== 'valientte') return json({ error: 'Petición rechazada.' }, 403);
@@ -120,6 +117,13 @@ async function api(req, env, url) {
   }
   try {
     const ruta = `${req.method} ${url.pathname.slice(11)}`;
+    const puerta = { 'POST entrar': entrar, 'POST activar': activar, 'POST salir': salir }[ruta];
+    if (puerta) {
+      if (Number(req.headers.get('Content-Length')) > 2000) return json({ error: 'Petición rechazada.' }, 413);
+      return json({ listo: true }, 200, { 'Set-Cookie': await puerta(req, env, await leerCuerpo(req)) });
+    }
+    const quien = await quienEntra(req, env);
+    if (!quien) return json({ error: 'Tu sesión terminó. Vuelve a entrar.' }, 401);
     let m;
     if (ruta === 'GET estado') return json(await estado(env, quien));
     if (ruta === 'POST piezas') return json(await crear(req, env, quien), 201);

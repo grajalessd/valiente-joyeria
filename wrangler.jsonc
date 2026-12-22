@@ -11,8 +11,5 @@
   },
   // Base de datos y fotos del panel: Cloudflare las crea en la primera publicación
   "d1_databases": [{ "binding": "DB", "database_name": "valientte" }],
-  "kv_namespaces": [{ "binding": "FOTOS", "id": "bc1d097c5064433fad7012598912b2b5" }],
-  // Se llenan al activar Cloudflare Access. Mientras estén vacíos, nadie puede entrar al panel.
-  // CORREOS_PANEL va como secreto en Cloudflare (este repositorio es público).
-  "vars": { "ACCESS_EQUIPO": "", "ACCESS_AUD": "" }
+  "kv_namespaces": [{ "binding": "FOTOS", "id": "bc1d097c5064433fad7012598912b2b5" }]
 }

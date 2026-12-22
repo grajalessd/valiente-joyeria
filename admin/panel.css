@@ -30,7 +30,7 @@ main:focus, h2:focus { outline:none; }
 .cabeza__in { max-width:1320px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:20px; }
 .cabeza__logo { width:92px; height:auto; }
 .cabeza__salidas { display:flex; gap:6px; }
-.cabeza__salidas a { font-size:16px; padding:11px 8px; text-underline-offset:4px; text-decoration-thickness:1px; }
+.cabeza__salidas a, .cabeza__salidas button { text-decoration:underline; font-size:16px; padding:11px 8px; text-underline-offset:4px; text-decoration-thickness:1px; }
 .barra { position:fixed; z-index:10; inset:auto 0 0; display:grid; grid-template-columns:repeat(3,1fr) 1.7fr; align-items:center; gap:2px;
   background:var(--negro); color:var(--crema); padding:8px 10px calc(8px + env(safe-area-inset-bottom)); min-height:var(--barra); }
 .barra a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:56px; text-decoration:none; font:500 12px/1 var(--sans); color:#CDBFB0; transition:color .25s var(--suave); }
@@ -202,6 +202,22 @@ dialog::backdrop { background:rgba(3,3,3,.55); animation:velo .3s both; }
 .aviso:popover-open { display:flex; animation:sube .3s var(--firme) both; }
 .aviso button { min-height:44px; color:var(--arena); text-decoration:underline; text-underline-offset:4px; font-weight:600; }
 
+
+/* ---------- La entrada ---------- */
+.puerta { background:var(--arena); padding:0; min-height:100dvh; display:grid; place-items:safe center; }
+.puerta__in { width:min(100%,420px); padding:max(32px,env(safe-area-inset-top)) 24px max(32px,env(safe-area-inset-bottom)); }
+.puerta__logo { width:150px; margin:0 auto 30px; animation:abre 1s var(--firme) both; }
+@keyframes abre { from { opacity:0; clip-path:inset(46% 0); } to { clip-path:inset(0); } }
+.puerta h1 { font-weight:400; font-size:clamp(32px,9vw,42px); line-height:1.1; text-align:center; text-wrap:balance; margin-bottom:12px; }
+.puerta__texto, .puerta__ayuda { text-align:center; color:var(--gris); font-size:17px; text-wrap:pretty; }
+.puerta form { display:grid; gap:20px; margin:24px 0; }
+.puerta input[readonly] { background:transparent; border-style:dashed; }
+.puerta .error { margin:0; }
+.puerta .error:empty { display:none; }
+.puerta .boton--grande { width:100%; min-height:60px; }
+.puerta__clave { position:relative; }
+.campo .puerta__clave input { padding-right:92px; }
+.puerta__clave button { position:absolute; right:4px; top:4px; bottom:4px; min-width:80px; font-size:17px; text-decoration:underline; text-decoration-color:var(--caramelo); text-underline-offset:4px; }
 /* ---------- Pantallas más anchas ---------- */
 @media (min-width:600px) { .bandeja { grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 20px; } .orden { grid-template-columns:repeat(6,minmax(0,1fr)); } }
 @media (min-width:900px) {

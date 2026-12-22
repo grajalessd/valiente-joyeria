@@ -44,3 +44,13 @@ CREATE TABLE IF NOT EXISTS publicado (
   version INTEGER NOT NULL,
   json    TEXT NOT NULL
 );
+
+-- Quién puede entrar. Aquí no hay contraseñas: solo huellas que no se pueden devolver (ver acceso.js)
+CREATE TABLE IF NOT EXISTS usuarios (
+  usuario      TEXT PRIMARY KEY,
+  clave        TEXT,
+  enlace       TEXT,                         -- huella del enlace de un solo uso para crear la contraseña
+  enlace_vence INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS sesiones (huella TEXT PRIMARY KEY, usuario TEXT NOT NULL, vence INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS intentos (quien TEXT PRIMARY KEY, cuenta INTEGER NOT NULL, vence INTEGER NOT NULL);

@@ -26,7 +26,7 @@ async function pedir(metodo, ruta, cuerpo) {
   try { r = await fetch('/api/admin/' + ruta, { method: metodo, headers, body: cuerpo, redirect: 'manual' }); }
   catch { throw new Error('No hay conexión. Revisa el internet e intenta otra vez.'); }
   if (r.type === 'opaqueredirect' || r.status === 401) {
-    if (await preguntar('Tu sesión terminó', 'Por seguridad, vuelve a entrar con tu correo. Lo que escribiste queda guardado, menos las fotos.', 'Volver a entrar', 'Ahora no')) { sucio = false; location.reload(); }
+    if (await preguntar('Tu sesión terminó', 'Por seguridad, vuelve a entrar con tu contraseña. Lo que escribiste queda guardado, menos las fotos.', 'Volver a entrar', 'Ahora no')) { sucio = false; location.reload(); }
     throw new Error('Tu sesión terminó. Vuelve a entrar para guardar.');
   }
   let d;
@@ -240,7 +240,7 @@ function pintarCambios() {
   $('[data-cambios]').innerHTML = historial.map((h) => {
     const p = buscarPieza(h.n);
     return `<li class="cambio ${h.deshecho ? 'deshecho' : ''}">${p ? `<img src="/${esc(p.foto)}" width="52" height="65" alt="" loading="lazy">` : '<span class="cambio__sin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 11h7v9h-7zM16.500 4v4M14.500 6l2-2 2 2M7.500 20v-4M5.500 18l2 2 2-2"/></svg></span>'}
-      <div><p>${contar(h)}</p><small>${cuando(h.cuando)} · ${esc(h.quien.split('@')[0])}</small></div>
+      <div><p>${contar(h)}</p><small>${cuando(h.cuando)} · ${esc(h.quien[0].toUpperCase() + h.quien.slice(1))}</small></div>
       ${h.deshecho ? '<small>Deshecho</small>' : `<button type="button" class="enlace" data-deshacer="${h.id}" aria-label="Deshacer: ${esc(contar(h).replace(/<[^>]+>/g, '').replace(/&#\d+;/g, ''))}">Deshacer</button>`}</li>`;
   }).join('') || '<li class="cambio"><span class="cambio__sin"></span><p>Todavía no hay cambios.</p></li>';
 }
@@ -511,5 +511,12 @@ async function navegar() {
 }
 addEventListener('hashchange', navegar);
 
-try { const d = await pedir('GET', 'estado'); if (d.quien.endsWith('@localhost')) $('[data-salir]').hidden = true; navegar(); }
+$('[data-salir]').onclick = async () => {
+  if ((sucio || ordenSucio) && !(await preguntar('Tienes cambios sin guardar', 'Si sales ahora, se pierden.', 'Salir', 'Seguir aquí'))) return;
+  try { await pedir('POST', 'salir'); sucio = ordenSucio = false; location.replace('/admin/'); } catch (e) { avisar(e.message); }
+};
+
+// un enlace para crear contraseña abierto con la sesión de otra persona: se cierra esa sesión y se muestra la entrada
+if (/^#crear-/.test(location.hash)) { try { await pedir('POST', 'salir'); } catch { /* sin conexión */ } location.reload(); await new Promise(() => {}); }
+try { await pedir('GET', 'estado'); navegar(); }
 catch (e) { $('[data-frase]').textContent = e.message; }
