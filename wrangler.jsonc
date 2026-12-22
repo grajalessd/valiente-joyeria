@@ -9,7 +9,7 @@
     // solo estas direcciones pasan por el servidor; el resto de la tienda se sirve directo (gratis y sin límite)
     "run_worker_first": ["/admin", "/admin/*", "/api/*", "/js/datos.js", "/p/*", "/fotos/*"]
   },
-  // Base de datos y fotos del panel: Cloudflare las crea en la primera publicación
-  "d1_databases": [{ "binding": "DB", "database_name": "valientte" }],
+  // Base de datos y fotos del panel
+  "d1_databases": [{ "binding": "DB", "database_name": "valientte", "database_id": "1c9aab82-a4f3-46f3-a9e7-36429d3fd796" }],
   "kv_namespaces": [{ "binding": "FOTOS", "id": "bc1d097c5064433fad7012598912b2b5" }]
 }
